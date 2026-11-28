@@ -196,10 +196,17 @@ writeFileSync(join(SKILL, 'references', 'catalog.md'), catalogMarkdown())
 
 mkdirSync('dist-packages', { recursive: true })
 rmSync('dist-packages/klar-skill.zip', { force: true })
-execFileSync('zip', ['-qr', '../../../dist-packages/klar-skill.zip', '.'], { cwd: SKILL })
+// The zip is a convenience download; build machines without `zip` (e.g. CI) skip it.
+let zipped = true
+try {
+  execFileSync('zip', ['-qr', '../../../dist-packages/klar-skill.zip', '.'], { cwd: SKILL, stdio: 'ignore' })
+} catch {
+  zipped = false
+  console.warn('! zip not available: skipped dist-packages/klar-skill.zip')
+}
 
 const size = (p) => execFileSync('du', ['-sh', p]).toString().split('\t')[0]
 console.log(`✓ ${manifest.charts.length} charts (${standalone} standalone, ${manifest.charts.length - standalone} bespoke), ${dashboards.length} dashboards, ${kitModules.reduce((a, m) => a + m.files.length, 0)} kit files`)
 console.log(`  MCP server   ${MCP}  (${size(MCP + '/kit')} kit)`)
 console.log(`  Skill        ${SKILL}  (${size(SKILL)})`)
-console.log(`  Skill zip    dist-packages/klar-skill.zip  (${size('dist-packages/klar-skill.zip')})`)
+if (zipped) console.log(`  Skill zip    dist-packages/klar-skill.zip  (${size('dist-packages/klar-skill.zip')})`)
