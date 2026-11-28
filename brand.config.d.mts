@@ -5,6 +5,7 @@ export declare const brand: {
   mcpNpm: string
   site: string
   namespace: string
+  mcpName: string
   repo: string
   version: string
   license: string

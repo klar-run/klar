@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "klar": {
+      "command": "npx",
+      "args": ["-y", "klar-mcp@latest"]
+    }
+  }
+}

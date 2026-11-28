@@ -231,6 +231,10 @@ export default function Page() {
               chart, installs it and maps your data to its props.
             </P>
             <CodeBlock className="mt-5" title="terminal" code={MCP} />
+            <P className="mt-5">
+              In Claude Code you can install the server and a Klar skill together as a plugin:
+            </P>
+            <CodeBlock className="mt-4" title="Claude Code" code={`/plugin install klar --marketplace klar-run/klar`} />
             <Link
               to="/mcp"
               className="group mt-6 inline-flex h-11 items-center gap-1.5 rounded-xl px-5 text-[14.5px] font-semibold text-white"

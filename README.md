@@ -14,6 +14,12 @@ Three ways to get the charts, all generated from `src/`:
 | **shadcn registry** | `npx shadcn add <site>/r/<id>.json` | `npm run build:registry` | `public/r/*.json` (served by the site) |
 | **MCP server / skill** | `npx -y klar-mcp` | `npm run build:packages` | `packages/folio-mcp/`, `packages/folio-skill/` |
 
+**Claude Code plugin** (MCP server + skill in one step):
+
+```
+/plugin install klar --marketplace klar-run/klar
+```
+
 `npm run build:dist` runs all three. User-facing docs are on the site at `/docs` (npm, shadcn, theming,
 Next.js) and `/mcp` (AI tools); `public/llms.txt` gives AI assistants the whole catalogue in one file.
 Publishing steps: [docs/PUBLISHING.md](docs/PUBLISHING.md).

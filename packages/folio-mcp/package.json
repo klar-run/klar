@@ -1,6 +1,6 @@
 {
   "name": "klar-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server for Klar: lets your coding assistant search 110 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.",
   "type": "module",
   "bin": {
@@ -39,5 +39,6 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/klar-run/klar.git"
-  }
+  },
+  "mcpName": "io.github.klar-run/klar"
 }

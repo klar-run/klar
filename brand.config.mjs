@@ -18,10 +18,12 @@ export const brand = {
   site: 'https://klar.run',
   /** shadcn registry namespace users add to components.json, e.g. `npx shadcn add @klar/basic-line`. */
   namespace: '@klar',
+  /** Name in the official MCP Registry (must match the GitHub org that publishes it). */
+  mcpName: 'io.github.klar-run/klar',
   /** Source repository. */
   repo: 'https://github.com/klar-run/klar',
   /** Package version shared by every published artifact. */
-  version: '0.1.0',
+  version: '0.1.1',
   license: 'MIT',
 }
 

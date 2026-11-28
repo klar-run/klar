@@ -177,6 +177,20 @@ writeKit(join(MCP, 'kit'))
   mcpPkg.description = `MCP server for ${brand.name}: lets your coding assistant search 110 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.`
   mcpPkg.keywords = ['mcp', 'mcp-server', 'react', 'charts', 'svg', 'tailwindcss', 'shadcn', 'dashboard', 'data-visualization', 'claude', 'cursor']
   mcpPkg.homepage = `${brand.site}/mcp`
+  // Official MCP Registry: the npm package must name the server, and server.json describes it.
+  mcpPkg.mcpName = brand.mcpName
+  const serverJson = {
+    $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+    name: brand.mcpName,
+    title: `${brand.name} charts`,
+    description: 'Search, pick and install 110 hand-drawn React SVG charts and 12 dashboards into your app.',
+    websiteUrl: `${brand.site}/mcp`,
+    repository: { url: brand.repo, source: 'github' },
+    version: brand.version,
+    packages: [{ registryType: 'npm', identifier: brand.mcpNpm, version: brand.version, transport: { type: 'stdio' } }],
+  }
+  if (serverJson.description.length > 100) throw new Error('server.json description must be at most 100 characters')
+  writeFileSync(join(MCP, 'server.json'), JSON.stringify(serverJson, null, 2) + '\n')
   mcpPkg.repository = { type: 'git', url: `git+${brand.repo}.git` }
   writeFileSync(pkgPath, JSON.stringify(mcpPkg, null, 2) + '\n')
 }
