@@ -40,6 +40,7 @@ cd ../folio-mcp && npm install && npm publish --access public   # the MCP server
 
 Each of these has its own submission process; check its current docs.
 
+- [ ] Listings: see [LISTINGS.md](LISTINGS.md) for what is live, submitted and held back.
 - [ ] **shadcn registry index**, so `npx shadcn add <namespace>/<item>` works without config.
 - [ ] **registry.directory** and other shadcn registry directories.
 - [ ] **Official MCP Registry** (needs `mcpName` in the MCP package.json and a `server.json`).

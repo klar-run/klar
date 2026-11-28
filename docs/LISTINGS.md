@@ -1,0 +1,97 @@
+# Where Klar is listed
+
+Every directory, registry and awesome-list Klar is (or will be) in, with its status. When a listing
+goes live, also set `live: true` for it in [`src/listings.ts`](../src/listings.ts) so the site's
+"Get Klar" section shows it.
+
+Last updated: 2026-11-28.
+
+## Live
+
+| Where | Link | Notes |
+|---|---|---|
+| npm: charts | [klar-charts](https://www.npmjs.com/package/klar-charts) | 0.1.0; 0.1.1 built, waiting to be published |
+| npm: MCP server | [klar-mcp](https://www.npmjs.com/package/klar-mcp) | 0.1.0; 0.1.1 (adds `mcpName`) waiting to be published |
+| GitHub | [klar-run/klar](https://github.com/klar-run/klar) | Public, MIT, 12 topics |
+| shadcn registry | `https://klar.run/r/{name}.json` | Works with the full URL today |
+| Claude Code plugin | `/plugin install klar --marketplace klar-run/klar` | Marketplace lives in this repo (`.claude-plugin/`) |
+| Site | [klar.run](https://klar.run) | Sitemap, robots.txt, `llms.txt` |
+
+## Submitted, waiting for review
+
+All pull requests are from the `msalehy` account with signed commits. Nothing to do unless a
+maintainer asks for changes.
+
+| Where | Pull request | When merged |
+|---|---|---|
+| shadcn directory (makes `npx shadcn add @klar/<item>` work with no config) | [shadcn-ui/ui#12884](https://github.com/shadcn-ui/ui/pull/12884) | Flip `shadcn-index` to live in `src/listings.ts` |
+| awesome-shadcn-ui, Registries | [birobirobiro/awesome-shadcn-ui#801](https://github.com/birobirobiro/awesome-shadcn-ui/pull/801) | |
+| TensorBlock awesome-mcp-servers, Developer Productivity | [TensorBlock/awesome-mcp-servers#7229](https://github.com/TensorBlock/awesome-mcp-servers/pull/7229) | |
+| awesome-claude-skills, Development & Code Tools | [BehiSecc/awesome-claude-skills#1639](https://github.com/BehiSecc/awesome-claude-skills/pull/1639) | Merges in batches; expect a wait |
+| awesome-dashboard, General | [obazoud/awesome-dashboard#62](https://github.com/obazoud/awesome-dashboard/pull/62) | |
+
+## Next, with what each one needs
+
+### Official MCP Registry
+
+- **Needs:** `klar-mcp@0.1.1` on npm (it carries `"mcpName": "io.github.klar-run/klar"`), then a
+  GitHub device login and `mcp-publisher publish` from `packages/folio-mcp` (`server.json` is generated
+  by `npm run build:packages` and already validates).
+- **Then:** flip `mcp-registry` to live in `src/listings.ts`.
+
+### Glama
+
+- **Needs:** someone signed in to Glama to add the repo (see below). The repo already has `glama.json`
+  naming `msalehy` as maintainer, which is how Glama verifies ownership of a repo owned by an
+  organisation.
+- **How:**
+  1. Open **https://glama.ai/mcp/servers**. This is the server directory, not glama.ai's chat
+     home page.
+  2. Click **Add Server** in the toolbar above the list, and sign in with GitHub.
+  3. Submit `https://github.com/klar-run/klar`.
+  4. When the page exists at https://glama.ai/mcp/servers/klar-run/klar, use **Claim** on it. Glama
+     reads `glama.json`.
+- **Then:** add the Glama badge to the README, flip `glama` to live, and submit to
+  punkpeye/awesome-mcp-servers (below).
+
+### punkpeye/awesome-mcp-servers (99k★)
+
+- **Blocked on:** Glama. Their rules require a backlink to the Glama listing, in the PR description
+  and as a badge in our README.
+- **Section:** `### 📊 Data Visualization`, alphabetical, between `ganapativs/microcharts` and
+  `kleinicke/ply-visualizer`, with a blank line around it.
+- **Entry:** check the Glama URL first.
+
+  ```markdown
+  - [klar-run/klar](https://github.com/klar-run/klar/tree/main/packages/folio-mcp) [![klar-run/klar MCP server](https://glama.ai/mcp/servers/klar-run/klar/badges/score.svg)](https://glama.ai/mcp/servers/klar-run/klar) 📇 🏠 🍎 🪟 🐧 - Search a catalogue of 110 React charts drawn in plain SVG and 12 example dashboards, pick one for a dataset and install its source into the local project.
+  ```
+- **PR title:** `Add klar-run/klar to Data Visualization`
+
+## Held back on purpose
+
+| List | Why not yet | Earliest | Who submits |
+|---|---|---|---|
+| [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) (59k★) | Issue form only: no PRs, no `gh` CLI (risks a ban). Needs 14 days since first commit plus ongoing commits, or 100+ stars | **2026-12-12** | **You, by hand.** The form must be written by a person |
+| [aniftyco/awesome-tailwindcss](https://github.com/aniftyco/awesome-tailwindcss) (15k★) | Bans AI-written or AI-assisted PRs (authors can be banned) | Any time, better with some traction | **You, by hand** |
+| [hal9ai/awesome-dataviz](https://github.com/hal9ai/awesome-dataviz) (4.5k★) | Needs 50+ stars (or 20+ stars and a repo 3 months old) | 50 stars | Me |
+| [enaqx/awesome-react](https://github.com/enaqx/awesome-react) (75k★) | Lists only major chart libraries; "not an advertisement board" | With real traction | Me |
+| [brillout/awesome-react-components](https://github.com/brillout/awesome-react-components) (49k★) | No merges since 2026-01; each addition must also remove a weak entry | If it becomes active | Me |
+| [composio-community/awesome-claude-plugins](https://github.com/composio-community/awesome-claude-plugins) (2k★) | Merges a few times a year; ~300 PRs waiting | Optional | Me |
+
+### Notes for the hand-written ones
+
+- **awesome-claude-code:** use the "Recommend a resource" issue form on GitHub's website.
+  - Category: **Design & UI/UX**. Display name `Klar`, link `https://github.com/klar-run/klar`.
+  - Write the 1–3 sentence description yourself, about the Claude Code plugin.
+  - Leave the form's **last checkbox unchecked** (it's a test).
+- **awesome-tailwindcss:** section `## UI libraries, components & templates`. Add at the bottom of
+  the 🧩 group (after `Radian UI`), in the format `- 🧩 [Klar](https://klar.run) - Description.`
+  - The description must not start with "The" or "A", must end with a period, and must write
+    `Tailwind CSS` exactly.
+  - Fill in the PR template with all 8 boxes checked; the first one says it was written by a human.
+
+## Automatic
+
+- [quemsah/awesome-claude-plugins](https://github.com/quemsah/awesome-claude-plugins) indexes
+  `.claude-plugin/marketplace.json` from GitHub by itself and shows the top 100 by stars. Nothing to
+  submit.
