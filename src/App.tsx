@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
 import Landing from '@/pages/landing'
 import DashboardPage from '@/pages/DashboardPage'
+import { ConsentBanner } from '@/components/Consent'
 import Guide from '@/pages/guide'
 
 /* The atlas (frame, pages, metadata) is its own chunk; its charts load per category inside it. */
@@ -13,6 +14,7 @@ const Docs = lazy(() => import('@/pages/docs'))
 
 export default function App() {
   return (
+    <>
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route
@@ -43,6 +45,8 @@ export default function App() {
       />
       <Route path="*" element={<Landing />} />
     </Routes>
+    <ConsentBanner />
+    </>
   )
 }
 

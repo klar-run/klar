@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { brand } from '@/brand'
+import { openConsent } from '@/components/Consent'
 import { dashboards } from '@/dashboards/registry'
 import { Wordmark, siteNav } from './shared'
 
@@ -31,6 +32,9 @@ export function SiteFooter() {
           <a href={`mailto:${brand.contact}`} className="text-white/55 transition-colors hover:text-white">
             {brand.contact}
           </a>
+          <button type="button" onClick={openConsent} className="text-white/55 transition-colors hover:text-white">
+            Cookie settings
+          </button>
         </nav>
         <span>Every company, person and number here is fictional.</span>
       </div>
