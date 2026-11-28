@@ -4,7 +4,7 @@ import { ThemeScope } from '@/components/ThemeScope'
 import type { Theme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 import { useMeasure } from '@/lib/use-measure'
-import { FolioMark } from '@/pages/landing/shared'
+import { KlarMark } from '@/pages/landing/shared'
 import { sourceMeta, type ChartMeta } from './meta'
 import { chartPath, kindById, kindPath, useModel } from './atlas'
 import { useRender } from './loaders'
@@ -176,7 +176,7 @@ export function Specimen({
           {context !== 'set' && (
             <>
               <ALink to={set.path} className="inline-flex items-center gap-1.5 font-medium text-(--a-2) transition-colors hover:text-(--a-fg)">
-                {set.group === 'essentials' ? <FolioMark size={14} /> : <span className="size-2 rounded-full" style={{ background: set.accent }} />}
+                {set.group === 'essentials' ? <KlarMark size={14} /> : <span className="size-2 rounded-full" style={{ background: set.accent }} />}
                 {set.label}
               </ALink>
               {(context !== 'kind' || chart.source === 'kit') && <span className="h-3 w-px bg-(--a-line-2)" />}

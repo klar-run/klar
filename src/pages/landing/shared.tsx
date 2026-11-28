@@ -17,7 +17,7 @@ export const spectrum = (dir = '90deg') => `linear-gradient(${dir}, ${dashboards
  * The Klar mark: twelve tiles, one per product, in each product's accent.
  * It doubles as the brand's "spectrum".
  */
-export function FolioMark({ size = 26, mono }: { size?: number; mono?: string }) {
+export function KlarMark({ size = 26, mono }: { size?: number; mono?: string }) {
   const cell = size / 4
   return (
     <svg width={size} height={(size / 4) * 3} viewBox={`0 0 ${size} ${(size / 4) * 3}`} aria-hidden>
@@ -39,7 +39,7 @@ export function FolioMark({ size = 26, mono }: { size?: number; mono?: string })
 export function Wordmark({ dark, className }: { dark?: boolean; className?: string }) {
   return (
     <span className={cn('flex items-center gap-2.5', className)}>
-      <FolioMark />
+      <KlarMark />
       <span className={cn('font-display text-[19px] font-semibold tracking-[-0.03em]', dark ? 'text-white' : 'text-[#121316]')}>
         Klar
       </span>
