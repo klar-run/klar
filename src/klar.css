@@ -1,0 +1,227 @@
+/*
+ * Klar kit — design tokens, textures and motion for the Klar dashboards.
+ * Requires Tailwind CSS v4. Import it AFTER tailwind in your main stylesheet:
+ *
+ *   @import 'tailwindcss';
+ *   @import './klar/klar.css';
+ *
+ * Tokens are scoped to `.klar` (added by <ThemeScope>), so they never leak into
+ * the rest of your app; `.klar.dark` switches the scope to dark.
+ */
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/*  Tokens. Every dashboard reads these; .dark swaps them.            */
+/* ------------------------------------------------------------------ */
+.klar {
+  --outer: #e3e3e6;
+  --frame: #ffffff;
+  --panel: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #fafafa;
+  --surface-3: #f4f4f5;
+  --surface-4: #ececee;
+  --border: #ececef;
+  --border-strong: #e0e0e4;
+  --fg: #17171a;
+  --fg-2: #4f4f57;
+  --fg-3: #8b8b94;
+  --fg-4: #b4b4bb;
+  --hatch: rgba(17, 17, 26, 0.07);
+  --dots: rgba(17, 17, 26, 0.09);
+  --shadow-card: 0 1px 2px rgba(16, 16, 24, 0.04);
+  --shadow-btn: 0 1px 2px rgba(16, 16, 24, 0.05), inset 0 -1px 0 rgba(16, 16, 24, 0.04);
+  --shadow-pop: 0 12px 32px -8px rgba(16, 16, 24, 0.18), 0 2px 6px rgba(16, 16, 24, 0.06);
+  --invert: #17171a;
+  --invert-fg: #ffffff;
+
+  --blue: #3366ff;
+  --green: #1fa94e;
+  --lime: #6cc72c;
+  --orange: #f4740f;
+  --amber: #f39c12;
+  --red: #e5484d;
+  --violet: #6e56cf;
+  --pink: #e93d82;
+  --teal: #12a594;
+  --sky: #0ea5e9;
+
+  --accent: var(--blue);
+  --accent-fg: #ffffff;
+}
+
+.klar.dark {
+  --outer: #3a3a3d;
+  --frame: #161618;
+  --panel: #1b1b1d;
+  --surface: #1e1e21;
+  --surface-2: #222225;
+  --surface-3: #27272b;
+  --surface-4: #303035;
+  --border: #2a2a2e;
+  --border-strong: #36363b;
+  --fg: #f2f2f4;
+  --fg-2: #b0b0b8;
+  --fg-3: #7d7d87;
+  --fg-4: #55555d;
+  --hatch: rgba(255, 255, 255, 0.06);
+  --dots: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  --shadow-pop: 0 16px 40px -8px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --invert: #ffffff;
+  --invert-fg: #17171a;
+  color-scheme: dark;
+}
+
+@theme inline {
+
+  --color-outer: var(--outer);
+  --color-frame: var(--frame);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-surface-4: var(--surface-4);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-invert: var(--invert);
+  --color-invert-fg: var(--invert-fg);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+
+  --color-blue: var(--blue);
+  --color-green: var(--green);
+  --color-lime: var(--lime);
+  --color-orange: var(--orange);
+  --color-amber: var(--amber);
+  --color-red: var(--red);
+  --color-violet: var(--violet);
+  --color-pink: var(--pink);
+  --color-teal: var(--teal);
+  --color-sky: var(--sky);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-btn: var(--shadow-btn);
+  --shadow-pop: var(--shadow-pop);
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+.klar {
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--fg);
+}
+.klar :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.klar button {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Shared surface textures used by charts and stat cards.            */
+/* ------------------------------------------------------------------ */
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch) 0 1.5px,
+    transparent 1.5px 7px
+  );
+}
+@utility dot-grid {
+  background-image: radial-gradient(var(--dots) 1px, transparent 1.2px);
+  background-size: 6px 6px;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, currentColor 0%, transparent);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.anim-grow-y {
+  transform-origin: bottom;
+  animation: grow-y 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-grow-x {
+  transform-origin: left;
+  animation: grow-x 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.anim-fade {
+  animation: fade 400ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .klar *,
+  .klar *::before,
+  .klar *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

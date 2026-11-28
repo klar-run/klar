@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationDir": "node_modules/.cache/klar/types",
+    "rootDir": "src",
+    "tsBuildInfoFile": null,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": ["src/index.ts"]
+}

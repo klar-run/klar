@@ -1,0 +1,38 @@
+{
+  "name": "klar-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets a coding assistant find, install and wire Folio's hand-drawn React + Tailwind charts (and the example dashboards built from them) into your project.",
+  "type": "module",
+  "bin": {
+    "klar-mcp": "server.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "install.mjs",
+    "catalog.mjs",
+    "kit",
+    "docs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "dashboard",
+    "react",
+    "tailwind",
+    "charts",
+    "svg"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "homepage": "https://klar.run/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kler-run/klar.git"
+  }
+}
