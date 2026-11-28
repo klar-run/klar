@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/klar-run/klar"><img src="https://glama.ai/mcp/servers/klar-run/klar/badges/score.svg" alt="Klar MCP server on Glama" /></a>
+</p>
+
+<p align="center">
   <a href="https://klar.run/charts"><b>Chart atlas</b></a> ·
   <a href="https://klar.run/docs"><b>Docs</b></a> ·
   <a href="https://klar.run/dashboards"><b>Dashboards</b></a> ·

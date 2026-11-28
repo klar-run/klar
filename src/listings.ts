@@ -75,7 +75,7 @@ export const listings: Listing[] = [
     name: 'Glama',
     what: 'MCP server directory',
     href: 'https://glama.ai/mcp/servers/klar-run/klar',
-    live: false,
+    live: true,
   },
 ]
 
