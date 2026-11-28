@@ -10,8 +10,8 @@ Last updated: 2026-11-28.
 
 | Where | Link | Notes |
 |---|---|---|
-| npm: charts | [klar-charts](https://www.npmjs.com/package/klar-charts) | 0.1.0; 0.1.1 built, waiting to be published |
-| npm: MCP server | [klar-mcp](https://www.npmjs.com/package/klar-mcp) | 0.1.0; 0.1.1 (adds `mcpName`) waiting to be published |
+| npm: charts | [klar-charts](https://www.npmjs.com/package/klar-charts) | 0.1.1 |
+| npm: MCP server | [klar-mcp](https://www.npmjs.com/package/klar-mcp) | 0.1.1, with `mcpName` for the MCP Registry |
 | GitHub | [klar-run/klar](https://github.com/klar-run/klar) | Public, MIT, 12 topics |
 | shadcn registry | `https://klar.run/r/{name}.json` | Works with the full URL today |
 | Claude Code plugin | `/plugin install klar --marketplace klar-run/klar` | Marketplace lives in this repo (`.claude-plugin/`) |
@@ -29,6 +29,7 @@ maintainer asks for changes.
 | TensorBlock awesome-mcp-servers, Developer Productivity | [TensorBlock/awesome-mcp-servers#7229](https://github.com/TensorBlock/awesome-mcp-servers/pull/7229) | |
 | awesome-claude-skills, Development & Code Tools | [BehiSecc/awesome-claude-skills#1639](https://github.com/BehiSecc/awesome-claude-skills/pull/1639) | Merges in batches; expect a wait |
 | awesome-dashboard, General | [obazoud/awesome-dashboard#62](https://github.com/obazoud/awesome-dashboard/pull/62) | |
+| Glama MCP directory | Submitted 2026-11-28 through glama.ai ("Runs from source", name `klar-mcp`) | Glama emails Dockerfile instructions after approval; the repo's root `Dockerfile` is ready and tested (starts `klar-mcp`, lists 11 tools) |
 
 ## Next, with what each one needs
 
@@ -39,9 +40,10 @@ maintainer asks for changes.
   by `npm run build:packages` and already validates).
 - **Then:** flip `mcp-registry` to live in `src/listings.ts`.
 
-### Glama
+### Glama (submitted, waiting for approval)
 
-- **Needs:** someone signed in to Glama to add the repo (see below). The repo already has `glama.json`
+- **Needs:** approval, then the Dockerfile step from Glama's email (`Dockerfile` at the repo root is ready).
+- **Was:** someone signed in to Glama to add the repo (see below). The repo already has `glama.json`
   naming `msalehy` as maintainer, which is how Glama verifies ownership of a repo owned by an
   organisation.
 - **How:**
