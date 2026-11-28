@@ -1,5 +1,7 @@
 # Klar MCP server
 
+**Website:** [klar.run](https://klar.run) · **Docs:** [klar.run/mcp](https://klar.run/mcp) · **Source:** [github.com/klar-run/klar](https://github.com/klar-run/klar)
+
 Add **Klar charts** to your own project from your coding tool. Ask your AI assistant for a chart in
 plain language; it lists what Klar has, picks the one that fits your data, installs that one
 component into your app, wires it up and feeds it your data. No copying code by hand.

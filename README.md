@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <b>Website:</b> <a href="https://klar.run">https://klar.run</a>
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/klar-charts"><img src="https://img.shields.io/npm/v/klar-charts?label=klar-charts&color=3366ff" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/klar-mcp"><img src="https://img.shields.io/npm/v/klar-mcp?label=klar-mcp&color=8b5cf6" alt="MCP server on npm" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22a33a" alt="MIT license" /></a>
