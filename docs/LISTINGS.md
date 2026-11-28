@@ -38,6 +38,8 @@ maintainer asks for changes.
 | awesome-uikit, UI Components › Tailwind | [jaywcjlove/awesome-uikit#63](https://github.com/jaywcjlove/awesome-uikit/pull/63) | Merges almost daily |
 | awesome-mcp-list, Developer Tools | [MobinX/awesome-mcp-list#1564](https://github.com/MobinX/awesome-mcp-list/pull/1564) | |
 | bytefer/awesome-shadcn-ui, UI Libs | [bytefer/awesome-shadcn-ui#66](https://github.com/bytefer/awesome-shadcn-ui/pull/66) | Merges in batches |
+| toolsdk MCP registry, developer-tools | [toolsdk-ai/toolsdk-mcp-registry#1676](https://github.com/toolsdk-ai/toolsdk-mcp-registry/pull/1676) | Starred from msalehy (required) |
+| awesome-vibe-coding-resources, Plugins and Extensions | [acvnace/awesome-vibe-coding-resources#383](https://github.com/acvnace/awesome-vibe-coding-resources/pull/383) | Starred from msalehy (required); author disclosed |
 | Glama MCP directory | Submitted 2026-11-28 through glama.ai ("Runs from source", name `klar-mcp`) | Glama emails Dockerfile instructions after approval; the repo's root `Dockerfile` is ready and tested (starts `klar-mcp`, lists 11 tools) |
 
 ## Next, with what each one needs
@@ -79,13 +81,6 @@ maintainer asks for changes.
   - [klar-run/klar](https://github.com/klar-run/klar/tree/main/packages/folio-mcp) [![klar-run/klar MCP server](https://glama.ai/mcp/servers/klar-run/klar/badges/score.svg)](https://glama.ai/mcp/servers/klar-run/klar) 📇 🏠 🍎 🪟 🐧 - Search a catalogue of 110 React charts drawn in plain SVG and 12 example dashboards, pick one for a dataset and install its source into the local project.
   ```
 - **PR title:** `Add klar-run/klar to Data Visualization`
-
-## Need your OK (they require starring their repo from your account)
-
-| List | What |
-|---|---|
-| [toolsdk-ai/toolsdk-mcp-registry](https://github.com/toolsdk-ai/toolsdk-mcp-registry) | Add `packages/developer-tools/klar-mcp.json`; their template asks agents to get the account owner's OK before starring |
-| [acvnace/awesome-vibe-coding-resources](https://github.com/acvnace/awesome-vibe-coding-resources) | Plugins and Extensions; the PR account must star the repo |
 
 ## Held back on purpose
 
