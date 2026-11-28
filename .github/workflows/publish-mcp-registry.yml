@@ -1,0 +1,32 @@
+# Publishes the MCP server's metadata (packages/folio-mcp/server.json) to the official MCP Registry.
+# Runs on every GitHub release and on demand. GitHub's OIDC token proves the workflow runs in
+# klar-run/klar, which authorises the io.github.klar-run/* namespace; no secrets needed.
+# The npm package named in server.json (klar-mcp at that version) must already be on npm.
+name: Publish to MCP Registry
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          sudo mv mcp-publisher /usr/local/bin/
+
+      - name: Log in with GitHub OIDC
+        run: mcp-publisher login github-oidc
+
+      - name: Publish
+        working-directory: packages/folio-mcp
+        run: mcp-publisher publish
