@@ -5,6 +5,7 @@ import { CloseUps } from './CloseUps'
 import { Collections } from './Collections'
 import { to, useCatalog } from './data'
 import { SiteFooter } from './Footer'
+import { GetKlar } from './GetKlar'
 import { Hero } from './Hero'
 import { Kit } from './Kit'
 import { Live } from './Live'
@@ -32,6 +33,7 @@ export default function Landing() {
       <Live />
       <Kit />
       <UseWithAI />
+      <GetKlar />
       <Teaser />
       <Closing />
     </div>

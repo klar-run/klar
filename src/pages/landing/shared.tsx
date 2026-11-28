@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight } from 'lucide-react'
+import { brand } from '@/brand'
+import { GithubMark } from '@/components/ui/brands'
 import { dashboards, type DashboardMeta } from '@/dashboards/registry'
 import { cn } from '@/lib/cn'
 
@@ -103,6 +105,8 @@ export function SiteHeader({
             </Link>
           ),
         )}
+        <span className={cn('mx-1 hidden h-5 w-px sm:block', dark ? 'bg-white/15' : 'bg-black/10')} />
+        <SourceLinks dark={dark} className="hidden sm:flex" />
         {cta && (
           <Link
             to={cta.to}
@@ -117,6 +121,33 @@ export function SiteHeader({
         )}
       </nav>
     </header>
+  )
+}
+
+/** The npm logo (simple-icons, CC0). */
+export function NpmMark({ size = 16, className }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z" />
+    </svg>
+  )
+}
+
+/** GitHub and npm as icon links, for the site headers. */
+export function SourceLinks({ dark = true, className }: { dark?: boolean; className?: string }) {
+  const item = cn(
+    'grid size-9 place-items-center rounded-[10px] transition-colors',
+    dark ? 'text-white/55 hover:bg-white/10 hover:text-white' : 'text-black/50 hover:bg-black/[.05] hover:text-black',
+  )
+  return (
+    <span className={cn('flex items-center', className)}>
+      <a href={brand.repo} aria-label={`${brand.name} on GitHub`} title="GitHub" className={item}>
+        <GithubMark size={17} />
+      </a>
+      <a href={`https://www.npmjs.com/package/${brand.npm}`} aria-label={`${brand.npm} on npm`} title="npm" className={item}>
+        <NpmMark size={15} />
+      </a>
+    </span>
   )
 }
 

@@ -22,6 +22,8 @@ export const brand = {
   mcpName: 'io.github.klar-run/klar',
   /** Source repository. */
   repo: 'https://github.com/klar-run/klar',
+  /** Public contact address (site footer, docs, package metadata). */
+  contact: 'hello@qtech.ee',
   /** Package version shared by every published artifact. */
   version: '0.1.1',
   license: 'MIT',

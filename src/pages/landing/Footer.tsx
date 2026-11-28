@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
+import { brand } from '@/brand'
 import { dashboards } from '@/dashboards/registry'
 import { Wordmark, siteNav } from './shared'
 
-/** The spectrum, the wordmark and the three destinations: the end of every marketing page. */
+/** The spectrum, the wordmark, the destinations and how to reach us: the end of every marketing page. */
 export function SiteFooter() {
   return (
     <div className="mx-auto max-w-[1320px] px-6 pb-10">
@@ -21,6 +22,15 @@ export function SiteFooter() {
               {n.label}
             </Link>
           ))}
+          <a href={brand.repo} className="text-white/55 transition-colors hover:text-white">
+            GitHub
+          </a>
+          <a href={`https://www.npmjs.com/package/${brand.npm}`} className="text-white/55 transition-colors hover:text-white">
+            npm
+          </a>
+          <a href={`mailto:${brand.contact}`} className="text-white/55 transition-colors hover:text-white">
+            {brand.contact}
+          </a>
         </nav>
         <span>Every company, person and number here is fictional.</span>
       </div>

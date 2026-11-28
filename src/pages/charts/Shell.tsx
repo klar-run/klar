@@ -8,7 +8,7 @@ import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react
 import { ArrowUpRight, ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react'
 import { dashboards } from '@/dashboards/registry'
 import { cn } from '@/lib/cn'
-import { INK, Wordmark } from '@/pages/landing/shared'
+import { INK, SourceLinks, Wordmark } from '@/pages/landing/shared'
 import { ROOT, kindById, useModel, type Model } from './atlas'
 import { AtlasHero } from './Hero'
 import { CommandPalette } from './Search'
@@ -269,6 +269,7 @@ export function Shell() {
 
 const siteNav: [string, string][] = [
   ['Dashboards', '/dashboards'],
+  ['Docs', '/docs'],
   ['Use with AI', '/mcp'],
 ]
 
@@ -306,9 +307,13 @@ function SiteHeader() {
           <span className="size-1.5 rounded-full" style={{ background: spectrum }} />
           Charts
         </Link>
-        <Link to={siteNav[1][1]} className="hidden rounded-lg px-3 py-2 text-white/60 transition-colors hover:text-white sm:block">
-          {siteNav[1][0]}
-        </Link>
+        {siteNav.slice(1).map(([label, to]) => (
+          <Link key={to} to={to} className="hidden rounded-lg px-3 py-2 text-white/60 transition-colors hover:text-white sm:block">
+            {label}
+          </Link>
+        ))}
+        <span className="mx-1 hidden h-5 w-px bg-white/15 sm:block" />
+        <SourceLinks className="hidden sm:flex" />
       </nav>
     </header>
   )

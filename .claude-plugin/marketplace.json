@@ -1,6 +1,6 @@
 {
   "name": "klar",
-  "owner": { "name": "Klar", "url": "https://klar.run" },
+  "owner": { "name": "Klar", "email": "hello@qtech.ee", "url": "https://klar.run" },
   "metadata": {
     "description": "Hand-drawn React charts for Claude Code: search 110 SVG charts and 12 dashboards, then install the one that fits your data."
   },

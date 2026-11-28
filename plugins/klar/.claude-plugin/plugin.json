@@ -3,7 +3,7 @@
   "name": "klar",
   "version": "0.1.1",
   "description": "Hand-drawn React charts: search 110 SVG charts and 12 example dashboards, pick one for your data and install it (MCP server + skill).",
-  "author": { "name": "Klar", "url": "https://klar.run" },
+  "author": { "name": "Klar", "email": "hello@qtech.ee", "url": "https://klar.run" },
   "homepage": "https://klar.run",
   "repository": "https://github.com/klar-run/klar",
   "license": "MIT",
