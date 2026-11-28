@@ -30,6 +30,7 @@ maintainer asks for changes.
 | TensorBlock awesome-mcp-servers, Developer Productivity | [TensorBlock/awesome-mcp-servers#7229](https://github.com/TensorBlock/awesome-mcp-servers/pull/7229) | |
 | awesome-claude-skills, Development & Code Tools | [BehiSecc/awesome-claude-skills#1639](https://github.com/BehiSecc/awesome-claude-skills/pull/1639) | Merges in batches; expect a wait |
 | awesome-dashboard, General | [obazoud/awesome-dashboard#62](https://github.com/obazoud/awesome-dashboard/pull/62) | |
+| awesome-mcp-servers (99k★), Data Visualization | [punkpeye/awesome-mcp-servers#21035](https://github.com/punkpeye/awesome-mcp-servers/pull/21035) | Backlink: Glama badge in README |
 | Glama MCP directory | Submitted 2026-11-28 through glama.ai ("Runs from source", name `klar-mcp`) | Glama emails Dockerfile instructions after approval; the repo's root `Dockerfile` is ready and tested (starts `klar-mcp`, lists 11 tools) |
 
 ## Next, with what each one needs
@@ -57,9 +58,9 @@ maintainer asks for changes.
 - **Then:** add the Glama badge to the README, flip `glama` to live, and submit to
   punkpeye/awesome-mcp-servers (below).
 
-### punkpeye/awesome-mcp-servers (99k★)
+### punkpeye/awesome-mcp-servers (99k★): submitted as #21035
 
-- **Blocked on:** Glama. Their rules require a backlink to the Glama listing, in the PR description
+- **Was blocked on:** Glama. Their rules require a backlink to the Glama listing, in the PR description
   and as a badge in our README.
 - **Section:** `### 📊 Data Visualization`, alphabetical, between `ganapativs/microcharts` and
   `kleinicke/ply-visualizer`, with a blank line around it.
