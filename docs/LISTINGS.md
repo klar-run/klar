@@ -16,7 +16,7 @@ Last updated: 2026-11-28.
 | shadcn registry | `https://klar.run/r/{name}.json` | Works with the full URL today |
 | Claude Code plugin | `/plugin install klar --marketplace klar-run/klar` | Marketplace lives in this repo (`.claude-plugin/`) |
 | Site | [klar.run](https://klar.run) | Sitemap, robots.txt, `llms.txt` |
-| Glama | [glama.ai/mcp/servers/klar-run/klar](https://glama.ai/mcp/servers/klar-run/klar) | Approved 2026-11-28; badge in README. Claim it and add the Dockerfile on its admin page to appear in Glama search |
+| Glama | [glama.ai/mcp/servers/klar-run/klar](https://glama.ai/mcp/servers/klar-run/klar) | Approved, claimed and released 2026-11-28 (build: `npm install -g klar-mcp@latest`, CMD `klar-mcp` via mcp-proxy; server, 11 tools and 2 prompts verified). Badge in README |
 
 ## Submitted, waiting for review
 
