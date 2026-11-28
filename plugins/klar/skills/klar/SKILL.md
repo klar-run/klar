@@ -1,6 +1,6 @@
 ---
 name: klar
-description: Add a chart or dashboard to a React project with Klar (110 hand-drawn SVG charts, no chart library). Use when the user asks for a chart, graph, plot, dashboard, KPI card or data visualization in React or Next.js — line, bar, area, pie, funnel, Sankey, heatmap, treemap, candlestick, order book, yield curve, Kaplan–Meier, forest plot, flame graph, Gantt, chord, gauge, radar, sparkline — or mentions Klar.
+description: Add a chart or dashboard to a React project with Klar (125 hand-drawn SVG charts, no chart library). Use when the user asks for a chart, graph, plot, dashboard, KPI card or data visualization in React or Next.js — line, bar, area, pie, funnel, Sankey, heatmap, treemap, candlestick, order book, yield curve, Kaplan–Meier, forest plot, volcano plot, Manhattan plot, clustered heatmap, PCA biplot, dose–response, Bland–Altman, Q–Q plot, ternary plot, forecast band, control chart (SPC), variance chart (IBCS), tornado chart, decomposition tree, horizon chart, quadrant matrix, flame graph, Gantt, chord, gauge, radar, sparkline — or mentions Klar.
 ---
 
 # Klar charts

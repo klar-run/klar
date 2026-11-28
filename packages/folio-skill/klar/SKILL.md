@@ -1,6 +1,6 @@
 ---
 name: klar
-description: Find, install and wire Klar's hand-drawn React + Tailwind v4 charts, one component at a time, and the example dashboards built from them. Use when the user wants a chart that does not look like a chart-library default (line, bar, area, funnel, Sankey, heatmap, treemap, candlestick, Kaplan–Meier, forest plot, Gantt, gauge, radar, sparkline and many more), asks for a "Klar chart", wants a premium dashboard, admin or analytics screen, or asks to replicate a Klar dashboard (Orbit, Lumen Clinic, Hearth, Beacon, Meridian Freight, Recur, Sentinel, Cadence, Atrium, Fieldstone, Halo, Synapse).
+description: Find, install and wire Klar's hand-drawn React + Tailwind v4 charts, one component at a time, and the example dashboards built from them. Use when the user wants a chart that does not look like a chart-library default (line, bar, area, funnel, Sankey, heatmap, treemap, candlestick, Kaplan–Meier, forest plot, volcano plot, PCA biplot, dose–response, control chart, forecast band, variance chart, tornado, decomposition tree, Gantt, gauge, radar, sparkline and many more), asks for a "Klar chart", wants a premium dashboard, admin or analytics screen, or asks to replicate a Klar dashboard (Orbit, Lumen Clinic, Hearth, Beacon, Meridian Freight, Recur, Sentinel, Cadence, Atrium, Fieldstone, Halo, Synapse).
 ---
 
 # Klar charts and dashboards

@@ -30,8 +30,10 @@ const CHARTS = [
   'fin-candlestick', 'fin-vol-surface', 'fin-order-book', 'fin-treemap', 'fin-correlation', 'fin-yield-curve', 'fin-drawdown',
   // Science
   'sci-spectrogram', 'sci-kaplan-meier', 'sci-raincloud', 'sci-hexbin', 'sci-parallel-coordinates', 'sci-forest-plot', 'sci-regression-scatter',
+  'sci-volcano', 'sci-manhattan', 'sci-clustered-heatmap', 'sci-pca-biplot', 'sci-dose-response', 'sci-bland-altman', 'sci-qq-plot', 'sci-ternary',
   // BI
   'bi-bump', 'bi-calendar', 'bi-marimekko', 'bi-slope', 'bi-bullet', 'bi-pareto', 'bi-dumbbell',
+  'bi-forecast-band', 'bi-control-chart', 'bi-variance', 'bi-tornado', 'bi-decomposition-tree', 'bi-horizon', 'bi-quadrant',
   // Tech
   'tech-flame-graph', 'tech-chord', 'tech-sankey', 'tech-dendrogram', 'tech-wind-rose', 'tech-network', 'tech-gantt',
   // Essentials (kit + basics)

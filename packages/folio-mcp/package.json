@@ -1,7 +1,7 @@
 {
   "name": "klar-mcp",
   "version": "0.1.1",
-  "description": "MCP server for Klar: lets your coding assistant search 110 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.",
+  "description": "MCP server for Klar: lets your coding assistant search 125 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.",
   "type": "module",
   "bin": {
     "klar-mcp": "server.mjs"

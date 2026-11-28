@@ -80,8 +80,8 @@ export const groups: Group[] = [
     accent: accent('science', '#8b5cf6'),
     theme: 'light',
     blurb:
-      'Figures that hold up in review: Kaplan–Meier curves with at-risk tables, forest plots, raincloud and hexbin densities, a spectrogram.',
-    plates: ['sci-spectrogram', 'sci-kaplan-meier', 'sci-raincloud', 'sci-hexbin'],
+      'Figures that hold up in review: Kaplan–Meier curves with at-risk tables, volcano and Manhattan plots, clustered heatmaps, PCA biplots, dose–response fits and a spectrogram.',
+    plates: ['sci-volcano', 'sci-kaplan-meier', 'sci-pca-biplot', 'sci-spectrogram'],
   },
   {
     id: 'bi',
@@ -90,8 +90,8 @@ export const groups: Group[] = [
     accent: accent('bi', '#f59e0b'),
     theme: 'light',
     blurb:
-      'For the Monday review: bullet graphs against target, bump and slope charts, a Marimekko, Pareto and a calendar heatmap.',
-    plates: ['bi-bump', 'bi-marimekko', 'bi-calendar', 'bi-slope'],
+      'For the Monday review: IBCS variance against plan, forecast bands, control charts, tornado sensitivity, a decomposition tree, bullet graphs and a Pareto.',
+    plates: ['bi-variance', 'bi-forecast-band', 'bi-control-chart', 'bi-bump'],
   },
   {
     id: 'tech',

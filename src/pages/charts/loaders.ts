@@ -31,8 +31,16 @@ const loaders: Record<Source, () => Promise<Loaded>> = {
   synapse: () => spec(import('./specimens/synapse')),
   basic: loadBasic,
   finance: () => import('./advanced/finance').then((m) => ({ renders: m.financeRenders, tables: m.financeTables })),
-  science: () => import('./advanced/science').then((m) => ({ renders: m.scienceRenders, tables: m.scienceTables })),
-  bi: () => import('./advanced/bi').then((m) => ({ renders: m.biRenders, tables: m.biTables })),
+  science: () =>
+    Promise.all([import('./advanced/science'), import('./advanced/science-b'), import('./advanced/science-c'), import('./advanced/science-d')]).then(([a, b, c, d]) => ({
+      renders: { ...a.scienceRenders, ...b.scienceBRenders, ...c.scienceCRenders, ...d.scienceDRenders },
+      tables: { ...a.scienceTables, ...b.scienceBTables, ...c.scienceCTables, ...d.scienceDTables },
+    })),
+  bi: () =>
+    Promise.all([import('./advanced/bi'), import('./advanced/bi-b'), import('./advanced/bi-c')]).then(([a, b, c]) => ({
+      renders: { ...a.biRenders, ...b.biBRenders, ...c.biCRenders },
+      tables: { ...a.biTables, ...b.biBTables, ...c.biCTables },
+    })),
   tech: () => import('./advanced/tech').then((m) => ({ renders: m.techRenders, tables: m.techTables })),
 }
 

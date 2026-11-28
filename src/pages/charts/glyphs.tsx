@@ -7,6 +7,14 @@
  */
 import type { CSSProperties, ReactNode } from 'react'
 import type { ChartMeta, Kind } from './meta'
+import { scienceBGlyphs } from './advanced/science-b.glyphs'
+import { scienceCGlyphs } from './advanced/science-c.glyphs'
+import { scienceDGlyphs } from './advanced/science-d.glyphs'
+import { biBGlyphs } from './advanced/bi-b.glyphs'
+import { biCGlyphs } from './advanced/bi-c.glyphs'
+
+/* Glyphs drawn with the later sets, keyed by chart id (also their glyph name). */
+const LATER: Record<string, ReactNode> = { ...scienceBGlyphs, ...scienceCGlyphs, ...scienceDGlyphs, ...biBGlyphs, ...biCGlyphs }
 
 const A = 'var(--g, currentColor)'
 /* Opacity steps for ink. */
@@ -49,6 +57,7 @@ const Bars = ({ hs, accent = -1, w = 7, x0 = 5.5, step = 10, base = 36 }: { hs: 
 const Axis = () => <path d="M4 36.5H56" opacity={lo} />
 
 const G: Record<string, ReactNode> = {
+  ...LATER,
   line: (
     <>
       <Axis />
@@ -862,7 +871,7 @@ export function glyphFor(c: ChartMeta): string {
   if (!g) {
     const head = `${c.exportName} ${c.name}`.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase()
     const tail = (c.tags ?? []).join(' ')
-    g = byId[c.id] ?? byWord.find(([re]) => re.test(head))?.[1] ?? byWord.find(([re]) => re.test(tail))?.[1] ?? byKind[c.kind]
+    g = (c.id in LATER ? c.id : undefined) ?? byId[c.id] ?? byWord.find(([re]) => re.test(head))?.[1] ?? byWord.find(([re]) => re.test(tail))?.[1] ?? byKind[c.kind]
     memo.set(c.id, g)
   }
   return g

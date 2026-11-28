@@ -1,11 +1,13 @@
 import type { ChartMeta } from '../meta'
+import { biBMeta } from './bi-b.meta'
+import { biCMeta } from './bi-c.meta'
 
 /* Metadata only: what the navigation, search and overview need. The specimens
    themselves live in ./bi.tsx and load with the bi pages. */
 
 const F = (file: string) => `src/components/charts/bi/${file}.tsx`
 
-export const biMeta: ChartMeta[] = [
+const biMetaA: ChartMeta[] = [
   {
     id: 'bi-bullet',
     name: 'Bullet graphs',
@@ -98,3 +100,6 @@ export const biMeta: ChartMeta[] = [
     h: 520,
   },
 ]
+
+/** The original set first, then the later sets (their own .meta.ts files). */
+export const biMeta: ChartMeta[] = [...biMetaA, ...biBMeta, ...biCMeta]

@@ -32,7 +32,7 @@ export function Revenue() {
 ## Why
 
 - **Zero chart dependencies.** Every chart is hand-written SVG in React. Runtime deps: `clsx`, `tailwind-merge`, `lucide-react`, the Inter font.
-- **Specialist charts included.** Finance (candlestick, order book, yield curve, vol surface, drawdown), science (Kaplan–Meier, forest plot, raincloud, spectrogram), engineering (flame graph, dependency Gantt, network, chord) and BI (bullet, bump, Marimekko, Pareto), next to the everyday ones.
+- **Specialist charts included.** Finance (candlestick, order book, yield curve, vol surface, drawdown), science (Kaplan–Meier, forest plot, volcano, Manhattan, PCA biplot, dose–response, spectrogram), engineering (flame graph, dependency Gantt, network, chord) and BI (forecast band, SPC control chart, IBCS variance, tornado, decomposition tree, bullet, Pareto), next to the everyday ones.
 - **Light and dark, one prop.** Tokens are scoped to `<ThemeScope>`, so they never touch the rest of your app or your shadcn/ui theme.
 - **Accessible.** Keyboard navigation, screen-reader descriptions and data-table views.
 - **Export built in.** `exportChartSvg`, `exportChartPng`, `exportCsv`.

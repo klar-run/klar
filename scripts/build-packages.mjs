@@ -174,7 +174,7 @@ writeKit(join(MCP, 'kit'))
   mcpPkg.name = brand.mcpNpm
   mcpPkg.version = brand.version
   mcpPkg.bin = { [brand.mcpNpm]: 'server.mjs' }
-  mcpPkg.description = `MCP server for ${brand.name}: lets your coding assistant search 110 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.`
+  mcpPkg.description = `MCP server for ${brand.name}: lets your coding assistant search 125 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.`
   mcpPkg.keywords = ['mcp', 'mcp-server', 'react', 'charts', 'svg', 'tailwindcss', 'shadcn', 'dashboard', 'data-visualization', 'claude', 'cursor']
   mcpPkg.homepage = `${brand.site}/mcp`
   // Official MCP Registry: the npm package must name the server, and server.json describes it.
@@ -183,7 +183,7 @@ writeKit(join(MCP, 'kit'))
     $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
     name: brand.mcpName,
     title: `${brand.name} charts`,
-    description: 'Search, pick and install 110 hand-drawn React SVG charts and 12 dashboards into your app.',
+    description: 'Search, pick and install 125 hand-drawn React SVG charts and 12 dashboards into your app.',
     websiteUrl: `${brand.site}/mcp`,
     repository: { url: brand.repo, source: 'github' },
     version: brand.version,

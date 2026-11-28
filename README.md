@@ -5,7 +5,7 @@
 <h1 align="center">Klar</h1>
 
 <p align="center">
-  <strong>110 React charts, drawn by hand in plain SVG.</strong><br />
+  <strong>125 React charts, drawn by hand in plain SVG.</strong><br />
   No chart library underneath. Light and dark. Free and open source.
 </p>
 
@@ -32,13 +32,14 @@
 </p>
 
 <p align="center">
-  <a href="https://klar.run"><img src="public/og.png" alt="Klar: 110 charts, drawn by hand" /></a>
+  <a href="https://klar.run"><img src="public/og.png" alt="Klar: 125 charts, drawn by hand" /></a>
 </p>
 
 ## Why Klar
 
 - **The charts other libraries don't have.** Candlestick with volume, order-book depth, yield curve,
-  volatility surface, Kaplan–Meier with log-rank test, forest plot, raincloud, spectrogram, flame graph,
+  volatility surface, Kaplan–Meier with log-rank test, forest plot, volcano and Manhattan plots, PCA biplot,
+  dose–response fits, SPC control charts, IBCS variance charts, forecast bands, spectrogram, flame graph,
   dependency Gantt, chord, Sankey and more, next to the everyday line, bar, area, pie and funnel.
 - **Zero chart dependencies.** Every chart is hand-written SVG in React: no D3, no Recharts, no canvas
   framework. What you install is what renders.
@@ -65,7 +66,7 @@
   </tr>
 </table>
 
-<p align="center"><a href="https://klar.run/charts">See all 110 charts live →</a></p>
+<p align="center"><a href="https://klar.run/charts">See all 125 charts live →</a></p>
 
 ## Install
 
@@ -143,8 +144,8 @@ source and swap in your data.
 |---|---|
 | [Basics](https://klar.run/charts/basic) | Line, area, stacked and grouped bar, pie, scatter, bubble, funnel, waterfall, box plot, timeline, KPI cards |
 | [Finance](https://klar.run/charts/finance) | Candlestick, order-book depth, yield curve, volatility surface, drawdown, correlation matrix, market treemap |
-| [Science](https://klar.run/charts/science) | Kaplan–Meier, forest plot, regression with bands, raincloud, hexbin, histogram + KDE, spectrogram, parallel coordinates |
-| [BI](https://klar.run/charts/bi) | Bullet, bump, slope, dumbbell, Marimekko, Pareto, calendar heatmap |
+| [Science](https://klar.run/charts/science) | Kaplan–Meier, forest plot, volcano, Manhattan, clustered heatmap, PCA biplot, dose–response (4PL), Bland–Altman, Q–Q + ECDF, ternary, regression with bands, raincloud, hexbin, histogram + KDE, spectrogram, parallel coordinates |
+| [BI](https://klar.run/charts/bi) | Forecast band, control chart (SPC), IBCS variance, tornado, decomposition tree, horizon, quadrant matrix, bullet, bump, slope, dumbbell, Marimekko, Pareto, calendar heatmap |
 | [Engineering](https://klar.run/charts/tech) | Flame graph, Sankey, chord, network graph, dependency Gantt, radial dendrogram, wind rose |
 | [Kit](https://klar.run/charts/kit) | Sparklines, gauges, radars, rings, dot matrices, hatched columns, waffles |
 

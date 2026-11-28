@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.klar-run/klar",
   "title": "Klar charts",
-  "description": "Search, pick and install 110 hand-drawn React SVG charts and 12 dashboards into your app.",
+  "description": "Search, pick and install 125 hand-drawn React SVG charts and 12 dashboards into your app.",
   "websiteUrl": "https://klar.run/mcp",
   "repository": {
     "url": "https://github.com/klar-run/klar",

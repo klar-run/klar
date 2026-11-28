@@ -1,11 +1,14 @@
 import type { ChartMeta } from '../meta'
+import { scienceBMeta } from './science-b.meta'
+import { scienceCMeta } from './science-c.meta'
+import { scienceDMeta } from './science-d.meta'
 
 /* Metadata only: what the navigation, search and overview need. The specimens
    themselves live in ./science.tsx and load with the science pages. */
 
 const F = (file: string) => `src/components/charts/science/${file}.tsx`
 
-export const scienceMeta: ChartMeta[] = [
+const scienceMetaA: ChartMeta[] = [
   {
     id: 'sci-spectrogram',
     name: 'Spectrogram',
@@ -111,3 +114,6 @@ export const scienceMeta: ChartMeta[] = [
     h: 540,
   },
 ]
+
+/** The original set first, then the later sets (their own .meta.ts files). */
+export const scienceMeta: ChartMeta[] = [...scienceMetaA, ...scienceBMeta, ...scienceCMeta, ...scienceDMeta]
