@@ -325,6 +325,10 @@ exportCsv(rows, 'revenue')`}
               <Faq q="My Tailwind project is on v3">
                 Use <Code>{brand.npm}/styles.css</Code>. It is precompiled and doesn’t need Tailwind at all.
               </Faq>
+              <Faq q="How do I report a bug or get in touch?">
+                Open an issue on <a className="font-medium text-[#121316] underline decoration-black/20 underline-offset-4" href={`${brand.repo}/issues`}>GitHub</a>, or
+                write to <a className="font-medium text-[#121316] underline decoration-black/20 underline-offset-4" href={`mailto:${brand.contact}`}>{brand.contact}</a>.
+              </Faq>
               <Faq q="Which way should I pick to keep charts up to date?">
                 npm: you get fixes with <Code>npm update</Code>. shadcn and MCP copy the source, which you own, so re-run the add
                 command with <Code>--overwrite</Code> to take a new version.

@@ -146,7 +146,8 @@ const pkg = {
   files: ['dist', 'README.md', 'LICENSE'],
   homepage: brand.site,
   repository: { type: 'git', url: `git+${brand.repo}.git` },
-  bugs: { url: `${brand.repo}/issues` },
+  bugs: { url: `${brand.repo}/issues`, email: brand.contact },
+  author: { name: brand.name, email: brand.contact, url: brand.site },
   keywords: [
     'react', 'charts', 'chart', 'svg', 'data-visualization', 'dataviz', 'dashboard', 'tailwind', 'tailwindcss',
     'shadcn', 'candlestick', 'sankey', 'kaplan-meier', 'flame-graph', 'heatmap', 'treemap', 'line-chart',

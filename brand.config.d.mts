@@ -7,6 +7,7 @@ export declare const brand: {
   namespace: string
   mcpName: string
   repo: string
+  contact: string
   version: string
   license: string
 }
