@@ -25,7 +25,7 @@ export const brand = {
   /** Public contact address (site footer, docs, package metadata). */
   contact: 'hello@qtech.ee',
   /** Package version shared by every published artifact. */
-  version: '0.1.1',
+  version: '0.2.0',
   license: 'MIT',
 }
 
