@@ -12,6 +12,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { brand } from '../brand.config.mjs'
+import { chartInfo } from '../packages/folio-mcp/install.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const DIST = join(ROOT, 'dist')
@@ -332,13 +333,53 @@ writeFileSync(
     pages.map((p) => `  <url><loc>${url(p.path)}</loc><lastmod>${today}</lastmod><priority>${p.priority.toFixed(1)}</priority></url>`).join('\n') +
     `\n</urlset>\n`,
 )
+// Search engines and AI assistants are welcome. The named AI crawlers are allowed explicitly so
+// nobody has to guess (search and answer engines: OpenAI, Anthropic, Perplexity, Google, Apple…).
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot', 'DuckAssistBot', 'MistralAI-User', 'CCBot']
 writeFileSync(
   join(DIST, 'robots.txt'),
-  `# ${brand.name}: search engines and AI assistants are welcome.\nUser-agent: *\nAllow: /\nDisallow: /charts/search\n\nSitemap: ${SITE}/sitemap.xml\n`,
+  `# ${brand.name}: search engines and AI assistants are welcome.\n` +
+    `# Plain-text docs for AI tools: ${SITE}/llms.txt and ${SITE}/llms-full.txt\n\n` +
+    `User-agent: *\nAllow: /\nDisallow: /charts/search\n\n` +
+    AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\n`).join('\n') +
+    `\nSitemap: ${SITE}/sitemap.xml\n`,
+)
+
+/* ------------------------------------------------- markdown for LLMs -- */
+
+// One Markdown file per chart next to its page (/charts/c/<id>.md), as the llms.txt convention
+// suggests, and llms-full.txt: the whole library in one file (setup + every chart's props and usage).
+const chartMd = (c) =>
+  `<!-- ${SITE}/charts/c/${c.id} -->\n` + chartInfo(c, KIT).replace(/\n## Files it needs[\s\S]*?(?=\n## Other ways|$)/, '\n') + '\n'
+for (const c of charts) {
+  const file = join(DIST, 'charts/c', `${c.id}.md`)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, chartMd(c))
+}
+const llmsTxt = readFileSync(join(DIST, 'llms.txt'), 'utf8')
+const setup = `## Setup
+
+- Install: \`npm i ${brand.npm}\` (React 18.3+ or 19 as a peer dependency).
+- Stylesheet, once: \`import '${brand.npm}/styles.css'\` in any project, or in a Tailwind CSS v4 project \`@import '${brand.npm}/tailwind.css';\` after \`@import 'tailwindcss';\`.
+- Render every chart inside \`<ThemeScope theme="light" | "dark" accent="#3366ff" surface?>\` (tokens are scoped to that element; they never change the rest of the app).
+- Next.js App Router: the package marks every module \`'use client'\`, so charts import into Server Components.
+- Copy source instead (shadcn): \`npx shadcn@latest add ${SITE}/r/<chart-id>.json\` installs into \`components/klar/\`; import from \`@/components/klar/...\` and wrap in \`@/components/klar/ThemeScope\`.
+- Export: \`exportChartSvg(el, name)\`, \`exportChartPng(el, name, { scale })\`, \`exportCsv(rows, name)\` from \`${brand.npm}\`.
+- AI tools: \`claude mcp add ${brand.id} -- npx -y ${brand.mcpNpm}\` (tools: list_charts, get_chart, install_chart, search, list_dashboards, get_dashboard, install_dashboards).
+`
+writeFileSync(
+  join(DIST, 'llms-full.txt'),
+  llmsTxt.split('\n## Charts')[0].trimEnd() +
+    '\n\n' + setup +
+    `\n## Charts (${charts.length})\n\nReusable charts take data through props and are exported from \`${brand.npm}\`; dashboard charts are source-only (shadcn or MCP).\n\n` +
+    charts.map((c) => chartMd(c).replace(/^# /m, '### ').replace(/^## /gm, '#### ')).join('\n---\n\n') +
+    `\n## Dashboards (${catalog.dashboards.length})\n\n` +
+    catalog.dashboards.map((d) => `- **${d.product} · ${d.title}** (\`dashboard-${d.slug}\`): ${d.summary} Signature charts: ${d.highlights.join(', ')}. Install: \`npx shadcn@latest add ${SITE}/r/dashboard-${d.slug}.json\`. Live: ${SITE}/d/${d.slug}`).join('\n') +
+    '\n',
 )
 
 const dupPaths = Object.entries(Object.groupBy(pages, (p) => p.path)).filter(([, v]) => v.length > 1)
 if (dupPaths.length) throw new Error(`duplicate routes: ${dupPaths.map(([k]) => k).join(', ')}`)
 const dupTitles = Object.entries(Object.groupBy(pages, (p) => p.title)).filter(([, v]) => v.length > 1)
 if (dupTitles.length) throw new Error(`duplicate titles: ${dupTitles.map(([k, v]) => `${k} (${v.map((x) => x.path).join(', ')})`).join('; ')}`)
-console.log(`✓ seo: ${pages.length} pages pre-rendered, sitemap.xml, robots.txt, 404.html`)
+console.log(`✓ seo: ${pages.length} pages pre-rendered, sitemap.xml, robots.txt, 404.html, llms-full.txt, ${charts.length} chart .md files`)

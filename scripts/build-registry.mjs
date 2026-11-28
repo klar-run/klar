@@ -267,10 +267,11 @@ const llms = [
   `- [Docs](${site}/docs): npm, shadcn, theming, Next.js, export`,
   `- [Use with AI](${site}/mcp): MCP setup for every tool`,
   `- [Chart atlas](${site}/charts): every chart live, with props and usage`,
+  `- [llms-full.txt](${site}/llms-full.txt): this file plus setup and every chart's props, data types and usage in one document`,
   '',
   '## Charts (npm export · registry id)',
   '',
-  ...standalone.map((c) => `- [${c.name}](${site}/charts/c/${c.id}): \`${c.exportName}\` · \`${c.id}\`. ${c.description}`),
+  ...standalone.map((c) => `- [${c.name}](${site}/charts/c/${c.id}.md): \`${c.exportName}\` · \`${c.id}\`. ${c.description}`),
   '',
   '## Dashboards',
   '',
@@ -278,7 +279,7 @@ const llms = [
   '',
   '## Optional',
   '',
-  ...bespoke.map((c) => `- [${c.name}](${site}/charts/c/${c.id}): \`${c.id}\`, source only (from the ${c.product?.name} dashboard). ${c.description}`),
+  ...bespoke.map((c) => `- [${c.name}](${site}/charts/c/${c.id}.md): \`${c.id}\`, source only (from the ${c.product?.name} dashboard). ${c.description}`),
   '',
 ].join('\n')
 writeFileSync(join(ROOT, 'public/llms.txt'), llms)
