@@ -24,7 +24,8 @@ Three ways to get the charts, all generated from `src/`:
 
 `npm run build:dist` runs all three. User-facing docs are on the site at `/docs` (npm, shadcn, theming,
 Next.js) and `/mcp` (AI tools); `public/llms.txt` gives AI assistants the whole catalogue in one file.
-Publishing steps: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+Releasing: bump `version` in `brand.config.mjs`, run `npm run build:dist && npm test`, push, then
+publish both packages with `npm publish --access public`.
 
 ```bash
 npm install
