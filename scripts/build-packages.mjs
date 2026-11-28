@@ -174,6 +174,8 @@ writeKit(join(MCP, 'kit'))
   mcpPkg.name = brand.mcpNpm
   mcpPkg.version = brand.version
   mcpPkg.bin = { [brand.mcpNpm]: 'server.mjs' }
+  mcpPkg.description = `MCP server for ${brand.name}: lets your coding assistant search 110 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.`
+  mcpPkg.keywords = ['mcp', 'mcp-server', 'react', 'charts', 'svg', 'tailwindcss', 'shadcn', 'dashboard', 'data-visualization', 'claude', 'cursor']
   mcpPkg.homepage = `${brand.site}/mcp`
   mcpPkg.repository = { type: 'git', url: `git+${brand.repo}.git` }
   writeFileSync(pkgPath, JSON.stringify(mcpPkg, null, 2) + '\n')
