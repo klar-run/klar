@@ -16,6 +16,7 @@ Last updated: 2026-11-28.
 | shadcn registry | `https://klar.run/r/{name}.json` | Works with the full URL today |
 | Claude Code plugin | `/plugin install klar --marketplace klar-run/klar` | Marketplace lives in this repo (`.claude-plugin/`) |
 | Site | [klar.run](https://klar.run) | Sitemap, robots.txt, `llms.txt` |
+| Official MCP Registry | [`io.github.klar-run/klar`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.klar-run/klar) | Published 2026-11-28 by `.github/workflows/publish-mcp-registry.yml` (GitHub OIDC); re-publishes on every GitHub release |
 | Glama | [glama.ai/mcp/servers/klar-run/klar](https://glama.ai/mcp/servers/klar-run/klar) | Approved, claimed and released 2026-11-28 (build: `npm install -g klar-mcp@latest`, CMD `klar-mcp` via mcp-proxy; server, 11 tools and 2 prompts verified). Badge in README |
 
 ## Submitted, waiting for review
@@ -41,7 +42,9 @@ maintainer asks for changes.
 
 ## Next, with what each one needs
 
-### Official MCP Registry
+### Official MCP Registry (done)
+
+- Published via GitHub Actions; interactive `mcp-publisher login github` cannot publish under an organisation namespace (403).
 
 - **Needs:** `klar-mcp@0.1.1` on npm (it carries `"mcpName": "io.github.klar-run/klar"`), then a
   GitHub device login and `mcp-publisher publish` from `packages/folio-mcp` (`server.json` is generated

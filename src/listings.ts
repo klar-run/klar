@@ -68,7 +68,7 @@ export const listings: Listing[] = [
     name: 'MCP Registry',
     what: 'The official registry of MCP servers',
     href: `https://registry.modelcontextprotocol.io/v0/servers?search=${encodeURIComponent(brand.mcpName)}`,
-    live: false,
+    live: true,
   },
   {
     id: 'glama',
