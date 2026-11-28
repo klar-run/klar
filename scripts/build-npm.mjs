@@ -129,7 +129,7 @@ const deps = (names) => Object.fromEntries(names.map((n) => [n, rootPkg.dependen
 const pkg = {
   name: brand.npm,
   version: brand.version,
-  description: `${brand.name}: hand-drawn React charts in plain SVG. Line, bar, candlestick, Kaplan–Meier, flame graph, Sankey and 60+ more. Zero chart-library dependencies, light and dark, accessible, tree-shakeable.`,
+  description: `${brand.name}: hand-drawn React charts in plain SVG. Line, bar, candlestick, Kaplan–Meier, volcano, PCA biplot, SPC control chart, IBCS variance, flame graph, Sankey and 70+ more. Zero chart-library dependencies, light and dark, accessible, tree-shakeable.`,
   license: brand.license,
   type: 'module',
   sideEffects: ['**/*.css'],
