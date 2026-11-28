@@ -47,5 +47,8 @@
   },
   "sideEffects": [
     "*.css"
-  ]
+  ],
+  "engines": {
+    "node": "24.x"
+  }
 }
