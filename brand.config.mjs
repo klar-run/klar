@@ -2,8 +2,8 @@
 // from here, so renaming (once the domain is chosen) is: edit this file, then
 // `npm run build:dist`.
 //
-// Final names (2026-11-28): Klar, klar.run. npm names were free when chosen. GitHub org is kler-run (klar-run is free if it
-// is ever renamed; GitHub redirects old URLs).
+// Final names (2026-11-28): Klar, klar.run, GitHub org klar-run (kler.run redirects to klar.run).
+// npm names were free when chosen.
 
 export const brand = {
   /** Display name used in docs and READMEs. */
@@ -19,7 +19,7 @@ export const brand = {
   /** shadcn registry namespace users add to components.json, e.g. `npx shadcn add @klar/basic-line`. */
   namespace: '@klar',
   /** Source repository. */
-  repo: 'https://github.com/kler-run/klar',
+  repo: 'https://github.com/klar-run/klar',
   /** Package version shared by every published artifact. */
   version: '0.1.0',
   license: 'MIT',

@@ -38,6 +38,6 @@
   "homepage": "https://klar.run/mcp",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kler-run/klar.git"
+    "url": "git+https://github.com/klar-run/klar.git"
   }
 }
