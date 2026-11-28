@@ -31,6 +31,12 @@ maintainer asks for changes.
 | awesome-claude-skills, Development & Code Tools | [BehiSecc/awesome-claude-skills#1639](https://github.com/BehiSecc/awesome-claude-skills/pull/1639) | Merges in batches; expect a wait |
 | awesome-dashboard, General | [obazoud/awesome-dashboard#62](https://github.com/obazoud/awesome-dashboard/pull/62) | |
 | awesome-mcp-servers (99k★), Data Visualization | [punkpeye/awesome-mcp-servers#21035](https://github.com/punkpeye/awesome-mcp-servers/pull/21035) | Backlink: Glama badge in README |
+| awesome-quant (31k★), Visualization | [wilsonfreitas/awesome-quant#1104](https://github.com/wilsonfreitas/awesome-quant/pull/1104) | Slow review (~4 per week) |
+| awesome-ai-coding-tools, MCP Servers and Directories | [ai-for-developers/awesome-ai-coding-tools#1397](https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1397) | Merges daily |
+| awesome-ui-component-library, React › Special use case | [anubhavsrivastava/awesome-ui-component-library#87](https://github.com/anubhavsrivastava/awesome-ui-component-library/pull/87) | |
+| awesome-uikit, UI Components › Tailwind | [jaywcjlove/awesome-uikit#63](https://github.com/jaywcjlove/awesome-uikit/pull/63) | Merges almost daily |
+| awesome-mcp-list, Developer Tools | [MobinX/awesome-mcp-list#1564](https://github.com/MobinX/awesome-mcp-list/pull/1564) | |
+| bytefer/awesome-shadcn-ui, UI Libs | [bytefer/awesome-shadcn-ui#66](https://github.com/bytefer/awesome-shadcn-ui/pull/66) | Merges in batches |
 | Glama MCP directory | Submitted 2026-11-28 through glama.ai ("Runs from source", name `klar-mcp`) | Glama emails Dockerfile instructions after approval; the repo's root `Dockerfile` is ready and tested (starts `klar-mcp`, lists 11 tools) |
 
 ## Next, with what each one needs
@@ -71,6 +77,13 @@ maintainer asks for changes.
   ```
 - **PR title:** `Add klar-run/klar to Data Visualization`
 
+## Need your OK (they require starring their repo from your account)
+
+| List | What |
+|---|---|
+| [toolsdk-ai/toolsdk-mcp-registry](https://github.com/toolsdk-ai/toolsdk-mcp-registry) | Add `packages/developer-tools/klar-mcp.json`; their template asks agents to get the account owner's OK before starring |
+| [acvnace/awesome-vibe-coding-resources](https://github.com/acvnace/awesome-vibe-coding-resources) | Plugins and Extensions; the PR account must star the repo |
+
 ## Held back on purpose
 
 | List | Why not yet | Earliest | Who submits |
@@ -80,6 +93,11 @@ maintainer asks for changes.
 | [hal9ai/awesome-dataviz](https://github.com/hal9ai/awesome-dataviz) (4.5k★) | Needs 50+ stars (or 20+ stars and a repo 3 months old) | 50 stars | Me |
 | [enaqx/awesome-react](https://github.com/enaqx/awesome-react) (75k★) | Lists only major chart libraries; "not an advertisement board" | With real traction | Me |
 | [brillout/awesome-react-components](https://github.com/brillout/awesome-react-components) (49k★) | No merges since 2026-01; each addition must also remove a weak entry | If it becomes active | Me |
+| [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) (38k★) | "Brand new skills are not accepted" | A few weeks, some stars | Me |
+| [sorrycc/awesome-javascript](https://github.com/sorrycc/awesome-javascript) (35k★) | Wants "a few hundred stars" | ~200–300 stars | Me |
+| [yzfly/Awesome-MCP-ZH](https://github.com/yzfly/Awesome-MCP-ZH) (7.9k★) | Rejects very new projects | 2–4 weeks | Me |
+| [heilcheng/awesome-agent-skills](https://github.com/heilcheng/awesome-agent-skills) (6.4k★) | 20+ stars and repo older than 14 days; disclose AI authorship | 2026-12-13 and 20 stars | Me |
+| [officialrajdeepsingh/awesome-nextjs](https://github.com/officialrajdeepsingh/awesome-nextjs) (700★) | 100+ stars | 100 stars | Me |
 | [composio-community/awesome-claude-plugins](https://github.com/composio-community/awesome-claude-plugins) (2k★) | Merges a few times a year; ~300 PRs waiting | Optional | Me |
 
 ### Notes for the hand-written ones
