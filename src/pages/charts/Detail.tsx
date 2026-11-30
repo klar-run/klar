@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router'
-import { ArrowUpRight, Moon, Sun } from 'lucide-react'
+import { ArrowUpRight, Moon, Sun, TableProperties } from 'lucide-react'
 import { ThemeScope } from '@/components/ThemeScope'
 import { ChartActions, ChartDataTable } from '@/components/charts/a11y'
 import type { Theme } from '@/lib/theme'
@@ -9,6 +9,7 @@ import { brand, shadcnAdd } from '@/brand'
 import { INK } from '@/pages/landing/shared'
 import { PmTabs } from '@/pages/guide/parts'
 import { forPm, usePm } from '@/lib/pm'
+import { TryData, hasSharedData, useTryable } from './try'
 import { isCollection, sourceMeta, type ChartMeta } from './meta'
 import { chartPath, kindById, kindPath, neighbours, related, useModel, type Model } from './atlas'
 import { getTable } from './loaders'
@@ -56,6 +57,11 @@ function Detail({ chart, model }: { chart: ChartMeta; model: Model }) {
   const table = useMemo(() => tableFn?.(), [tableFn])
   const [tableOpen, setTableOpen] = useState(false)
 
+  /* "Try your data": offered for every chart whose data comes in through props. */
+  const demo = useTryable(chart)
+  const [trying, setTrying] = useState(hasSharedData)
+  const tryOn = trying && !!demo
+
   const kit = chart.source === 'kit' || isCollection(chart.source)
   const usage = useUsage(chart) ?? `<${chart.exportName} />`
   const ways = installWays(chart, kit, usage)
@@ -101,6 +107,23 @@ function Detail({ chart, model }: { chart: ChartMeta; model: Model }) {
               Live. Hover it.
             </span>
             <div className="flex items-center gap-1">
+              {demo && (
+                <>
+                  <button
+                    type="button"
+                    aria-pressed={tryOn}
+                    onClick={() => setTrying((t) => !t)}
+                    className={cn(
+                      'inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium transition-colors',
+                      tryOn ? 'bg-invert text-invert-fg' : 'text-fg-2 ring-1 ring-border hover:bg-surface-3 hover:text-fg',
+                    )}
+                  >
+                    <TableProperties size={14} />
+                    {tryOn ? 'Back to sample' : 'Try your data'}
+                  </button>
+                  <span className="mx-1 h-4 w-px bg-border-strong" />
+                </>
+              )}
               <ChartActions
                 target={plate}
                 name={chart.id}
@@ -128,10 +151,16 @@ function Detail({ chart, model }: { chart: ChartMeta; model: Model }) {
               </div>
             </div>
           </div>
-          <div className="mx-auto flex flex-col" style={{ maxWidth: max }}>
-            <Plate chart={chart} theme={theme} plateRef={plate} />
-          </div>
-          {table && <ChartDataTable caption={`${chart.name}: the data behind the specimen`} columns={table.columns} rows={table.rows} visible={tableOpen} className={tableOpen ? 'mx-auto mt-4 bg-surface' : undefined} />}
+          {tryOn && demo ? (
+            <Suspense fallback={<div className="min-h-[420px]" />}>
+              <TryData chart={chart} demo={demo} maxWidth={max} />
+            </Suspense>
+          ) : (
+            <div className="mx-auto flex flex-col" style={{ maxWidth: max }}>
+              <Plate chart={chart} theme={theme} plateRef={plate} />
+            </div>
+          )}
+          {table && !tryOn && <ChartDataTable caption={`${chart.name}: the data behind the specimen`} columns={table.columns} rows={table.rows} visible={tableOpen} className={tableOpen ? 'mx-auto mt-4 bg-surface' : undefined} />}
         </ThemeScope>
       </section>
 
