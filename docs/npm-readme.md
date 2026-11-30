@@ -64,10 +64,10 @@ Override any token in your CSS: `.klar { --panel: #fffdf8; --blue: #2563eb; }`.
 Every chart is also a [shadcn](https://ui.shadcn.com) registry item. This copies the chart and only the files it needs into `components/klar/`:
 
 ```bash
-npx shadcn@latest add {{site}}/r/fin-candlestick.json
+npx shadcn@latest add {{namespace}}/fin-candlestick
 ```
 
-The twelve example dashboards install the same way (`dashboard-halo`, `dashboard-sentinel`, …). See [the docs]({{site}}/docs#shadcn).
+The twelve example dashboards install the same way (`{{namespace}}/dashboard-halo`, …). On an older CLI, use the full URL: `{{site}}/r/fin-candlestick.json`. See [the docs]({{site}}/docs#shadcn).
 
 ## Building with an AI assistant?
 

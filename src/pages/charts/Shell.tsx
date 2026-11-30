@@ -8,7 +8,7 @@ import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react
 import { ArrowUpRight, ChevronDown, ChevronRight, Menu, Search, X } from 'lucide-react'
 import { dashboards } from '@/dashboards/registry'
 import { cn } from '@/lib/cn'
-import { INK, SourceLinks, Wordmark } from '@/pages/landing/shared'
+import { INK, MobileMenu, SourceLinks, Wordmark } from '@/pages/landing/shared'
 import { ROOT, kindById, useModel, type Model } from './atlas'
 import { AtlasHero } from './Hero'
 import { CommandPalette } from './Search'
@@ -295,12 +295,13 @@ function HeroBackdrop() {
 
 function SiteHeader() {
   return (
-    <header className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6">
+    <header className="relative mx-auto flex h-16 max-w-[1600px] items-center justify-between px-4 sm:px-6">
       <Link to="/" aria-label="Klar home">
         <Wordmark dark />
       </Link>
-      <nav aria-label="Klar" className="flex items-center gap-1 text-[14px]">
-        <Link to={siteNav[0][1]} className="hidden rounded-lg px-3 py-2 text-white/60 transition-colors hover:text-white sm:block">
+      <MobileMenu current="charts" className="sm:hidden" />
+      <nav aria-label="Klar" className="hidden items-center gap-1 text-[14px] sm:flex">
+        <Link to={siteNav[0][1]} className="rounded-lg px-3 py-2 text-white/60 transition-colors hover:text-white">
           {siteNav[0][0]}
         </Link>
         <Link to={ROOT} aria-current="page" className="inline-flex h-9 items-center gap-2 rounded-[10px] bg-white/10 px-3.5 text-[13.5px] font-medium text-white ring-1 ring-white/15">
@@ -308,12 +309,12 @@ function SiteHeader() {
           Charts
         </Link>
         {siteNav.slice(1).map(([label, to]) => (
-          <Link key={to} to={to} className="hidden rounded-lg px-3 py-2 text-white/60 transition-colors hover:text-white sm:block">
+          <Link key={to} to={to} className="rounded-lg px-3 py-2 text-white/60 transition-colors hover:text-white">
             {label}
           </Link>
         ))}
-        <span className="mx-1 hidden h-5 w-px bg-white/15 sm:block" />
-        <SourceLinks className="hidden sm:flex" />
+        <span className="mx-1 h-5 w-px bg-white/15" />
+        <SourceLinks />
       </nav>
     </header>
   )

@@ -27,7 +27,7 @@ export const listings: Listing[] = [
     id: 'shadcn',
     name: 'shadcn registry',
     what: 'Copy any chart into your project as source',
-    command: `npx shadcn@latest add ${brand.site}/r/fin-candlestick.json`,
+    command: `npx shadcn@latest add ${brand.namespace}/fin-candlestick`,
     href: `${brand.site}/docs#shadcn`,
     live: true,
   },
@@ -54,14 +54,13 @@ export const listings: Listing[] = [
     href: brand.repo,
     live: true,
   },
-  // Submitted, waiting for review. Set live: true once accepted.
   {
     id: 'shadcn-index',
     name: 'shadcn directory',
     what: `Install by name: npx shadcn add ${brand.namespace}/<chart>`,
     command: `npx shadcn@latest add ${brand.namespace}/fin-candlestick`,
     href: 'https://ui.shadcn.com/docs/directory',
-    live: false,
+    live: true,
   },
   {
     id: 'mcp-registry',

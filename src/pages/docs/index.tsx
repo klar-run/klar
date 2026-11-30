@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { ArrowUpRight, Boxes, Package, Sparkles } from 'lucide-react'
-import { brand, shadcnAdd } from '@/brand'
+import { brand, shadcnAdd, shadcnAddUrl } from '@/brand'
+import { forPm, usePm } from '@/lib/pm'
 import { dashboards } from '@/dashboards/registry'
 import { cn } from '@/lib/cn'
 import { ThemeScope } from '@/components/ThemeScope'
@@ -81,7 +82,7 @@ export default function Docs() {
 
           <Section id="npm" title="npm package" kicker={brand.npm}>
             <P>Install the package. React is a peer dependency; the few small helpers it needs come with it.</P>
-            <CodeBlock className="mt-5" title="terminal" code={`${NPM_I}\n# or: pnpm add ${brand.npm} · yarn add ${brand.npm} · bun add ${brand.npm}`} />
+            <CodeBlock className="mt-5" pm code={NPM_I} />
 
             <H3>Add the stylesheet</H3>
             <P>Pick the one that matches your project, and import it once.</P>
@@ -149,7 +150,7 @@ export function Revenue() {
               <Code>components/klar/</Code>, installs the packages it needs and adds the stylesheet import. The code is then yours
               to change.
             </P>
-            <CodeBlock className="mt-5" title="terminal" code={`${shadcnAdd('fin-candlestick')}\n${shadcnAdd('sci-kaplan-meier')}`} />
+            <CodeBlock className="mt-5" pm code={`${shadcnAdd('fin-candlestick')}\n${shadcnAdd('sci-kaplan-meier')}`} />
             <CodeBlock
               className="mt-4"
               title="Prices.tsx"
@@ -161,20 +162,18 @@ import { Candlestick } from '@/components/klar/charts/finance/Candlestick'
 </ThemeScope>`}
             />
 
-            <H3>Use the short name</H3>
+            <H3>No setup needed</H3>
             <P>
-              Add the registry to <Code>components.json</Code> once, then install by name, e.g.{' '}
-              <Code>npx shadcn add {brand.namespace}/fin-candlestick</Code>.
+              <Code>{brand.namespace}</Code> is listed in the{' '}
+              <a className="font-medium text-[#121316] underline decoration-black/20 underline-offset-4" href="https://ui.shadcn.com/docs/directory">shadcn registry directory</a>,
+              so the CLI finds it by name. To pin it in your project, or point it at a copy you host yourself, add it to{' '}
+              <Code>components.json</Code>:
             </P>
-            <CodeBlock
-              className="mt-4"
-              title="components.json"
-              code={`{
-  "registries": {
-    "${brand.namespace}": "${brand.site}/r/{name}.json"
-  }
-}`}
-            />
+            <CodeBlock className="mt-4" pm code={`npx shadcn@latest registry add ${brand.namespace}`} />
+            <P>
+              On an older CLI that doesn’t know the directory yet, use the full URL instead:{' '}
+              <Code>{shadcnAddUrl('fin-candlestick')}</Code>.
+            </P>
 
             <H3>What gets installed</H3>
             <div className="mt-4">
@@ -343,7 +342,9 @@ exportCsv(rows, 'revenue')`}
 
 /* ------------------------------------------------------------------ */
 
-function QuickCard({ icon: Icon, title, note, cmd, href }: { icon: typeof Package; title: string; note: string; cmd: string; href: string }) {
+function QuickCard({ icon: Icon, title, note, cmd: raw, href }: { icon: typeof Package; title: string; note: string; cmd: string; href: string }) {
+  const [pm] = usePm()
+  const cmd = forPm(raw, pm)
   return (
     <div className="flex min-w-0 flex-col rounded-2xl bg-white/[.06] p-4 ring-1 ring-white/10">
       <a href={href} className="group flex items-center gap-2.5">
@@ -364,7 +365,8 @@ function QuickCard({ icon: Icon, title, note, cmd, href }: { icon: typeof Packag
 
 function DashboardRow({ slug, product, title, accent, theme }: { slug: string; product: string; title: string; accent: string; theme: string }) {
   const [mode, setMode] = useState<'shadcn' | 'ai'>('shadcn')
-  const value = mode === 'shadcn' ? shadcnAdd(`dashboard-${slug}`) : `Use ${brand.name} to add the ${product} dashboard`
+  const [pm] = usePm()
+  const value = mode === 'shadcn' ? forPm(shadcnAdd(`dashboard-${slug}`), pm) : `Use ${brand.name} to add the ${product} dashboard`
   return (
     <div className="grid items-center gap-3 border-b border-black/[.06] px-5 py-3.5 last:border-0 md:grid-cols-[230px_minmax(0,1fr)]">
       <div className="flex min-w-0 items-center gap-3">

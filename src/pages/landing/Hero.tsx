@@ -1,6 +1,9 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { brand } from '@/brand'
+import { forPm, usePm } from '@/lib/pm'
+import { PmTabs } from '../guide/parts'
 import { groups, hasPlate, to, useCatalog } from './data'
 import { Plate } from './plates'
 import { INK, SiteHeader, prefersReducedMotion, spectrum, useOnScreen } from './shared'
@@ -95,7 +98,8 @@ export function Hero() {
       {/* Copy */}
       <div className="absolute inset-x-0 bottom-0">
         <div ref={copy} className="mx-auto max-w-[1320px] px-6 pb-10">
-          <h1 className="max-w-[1000px] font-display text-[56px] leading-[0.92] font-semibold tracking-[-0.055em] text-balance sm:text-[92px] lg:text-[124px]">
+          <ShadcnCard />
+          <h1 className="mt-7 max-w-[1000px] font-display text-[56px] leading-[0.92] font-semibold tracking-[-0.055em] text-balance sm:text-[92px] lg:text-[124px]">
             {counts.charts} charts,
             <br />
             <span className="text-white/45">drawn by hand.</span>
@@ -160,5 +164,67 @@ export function Hero() {
         </div>
       </div>
     </section>
+  )
+}
+
+/* Announcement, shaped like shadcn's own "Add Registry" dialog: Klar is in the shadcn directory. */
+function ShadcnCard() {
+  const [pm] = usePm()
+  const [done, setDone] = useState(false)
+  const cmd = forPm(`npx shadcn@latest registry add ${brand.namespace}`, pm)
+  const runner = cmd.slice(0, cmd.indexOf(' shadcn'))
+  const name = cmd.slice(cmd.lastIndexOf(' '))
+  return (
+    <div className="w-full max-w-[470px] overflow-hidden rounded-2xl bg-[#0c0d0f]/75 shadow-[0_24px_60px_-24px_rgba(0,0,0,.9)] ring-1 ring-white/12 backdrop-blur-xl">
+      <Link to="/docs#shadcn" className="group flex items-center gap-3 px-4 pt-3.5 pb-3">
+        <ShadcnMark />
+        <span className="min-w-0 flex-1">
+          <span className="flex items-center gap-2 text-[14px] font-semibold whitespace-nowrap text-white">
+            Now in the shadcn directory
+            <span className="rounded-full bg-[#3ecf73]/15 max-[400px]:hidden px-1.5 py-px text-[10.5px] font-semibold tracking-wide text-[#6ee39a] uppercase">New</span>
+          </span>
+          <span className="block truncate text-[12.5px] text-white/45">Add {brand.namespace} once, then install any chart by name.</span>
+        </span>
+        <ArrowUpRight size={15} className="shrink-0 text-white/30 transition-colors group-hover:text-white" />
+      </Link>
+      <div className="mx-1.5 mb-1.5 overflow-hidden rounded-xl bg-white/[.04] ring-1 ring-white/[.08]">
+        <div className="flex h-9 items-center justify-between gap-2 border-b border-white/[.07] px-1">
+          <PmTabs />
+          <button
+            type="button"
+            aria-label={done ? 'Copied' : `Copy: ${cmd}`}
+            title="Copy command"
+            onClick={() =>
+              navigator.clipboard?.writeText(cmd).then(() => {
+                setDone(true)
+                setTimeout(() => setDone(false), 1400)
+              })
+            }
+            className="grid size-7 place-items-center rounded-md text-white/45 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            {done ? <Check size={14} className="text-[#3ecf73]" /> : <Copy size={14} />}
+          </button>
+        </div>
+        <pre className="scrollbar-none overflow-x-auto px-3.5 py-3 font-mono text-[12px] leading-none sm:text-[13px] text-white/85">
+          <code>
+            <span className="text-[#f5c97a]">{runner}</span>
+            {cmd.slice(runner.length, -name.length)}
+            <span className="font-semibold text-white">{name}</span>
+          </code>
+        </pre>
+      </div>
+    </div>
+  )
+}
+
+/** The shadcn mark: two strokes. */
+function ShadcnMark() {
+  return (
+    <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-white shadow-[0_0_0_1px_rgba(255,255,255,.2)]">
+      <svg viewBox="0 0 256 256" className="size-[18px]" aria-hidden fill="none" stroke="#121316" strokeWidth="28" strokeLinecap="round">
+        <line x1="208" y1="128" x2="128" y2="208" />
+        <line x1="192" y1="40" x2="40" y2="192" />
+      </svg>
+    </span>
   )
 }

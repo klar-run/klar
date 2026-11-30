@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
-import { Link } from 'react-router'
-import { ArrowUpRight } from 'lucide-react'
+import { Link, useLocation } from 'react-router'
+import { ArrowUpRight, ChevronRight, Menu, X } from 'lucide-react'
 import { brand } from '@/brand'
 import { GithubMark } from '@/components/ui/brands'
 import { dashboards, type DashboardMeta } from '@/dashboards/registry'
@@ -78,18 +78,19 @@ export function SiteHeader({
       <Link to="/" aria-label="Klar home" className="shrink-0 rounded-lg">
         <Wordmark dark={dark} />
       </Link>
-      <nav aria-label="Site" className="flex items-center gap-0.5 text-[13.5px] sm:gap-1 sm:text-[14px]">
+      <MobileMenu current={current} cta={cta} className="md:hidden" />
+      <nav aria-label="Site" className="hidden items-center gap-1 text-[14px] md:flex">
         {siteNav.map((item) =>
           item.id === current ? (
             <span
               key={item.id}
               aria-current="page"
               className={cn(
-                'inline-flex h-9 items-center gap-2 rounded-[10px] px-2.5 font-medium sm:px-3.5',
+                'inline-flex h-9 items-center gap-2 rounded-[10px] px-3.5 font-medium',
                 dark ? 'bg-white/10 text-white ring-1 ring-white/15' : 'bg-black/[.06] text-[#121316] ring-1 ring-black/10',
               )}
             >
-              <span className="hidden size-1.5 rounded-full sm:block" style={{ background: spectrum() }} />
+              <span className="size-1.5 rounded-full" style={{ background: spectrum() }} />
               {item.label}
             </span>
           ) : (
@@ -97,7 +98,7 @@ export function SiteHeader({
               key={item.id}
               to={item.to}
               className={cn(
-                'rounded-lg px-2 py-2 transition-colors sm:px-3',
+                'rounded-lg px-3 py-2 transition-colors',
                 dark ? 'text-white/60 hover:text-white' : 'text-black/55 hover:text-black',
               )}
             >
@@ -105,8 +106,8 @@ export function SiteHeader({
             </Link>
           ),
         )}
-        <span className={cn('mx-1 hidden h-5 w-px sm:block', dark ? 'bg-white/15' : 'bg-black/10')} />
-        <SourceLinks dark={dark} className="hidden sm:flex" />
+        <span className={cn('mx-1 h-5 w-px', dark ? 'bg-white/15' : 'bg-black/10')} />
+        <SourceLinks dark={dark} />
         {cta && (
           <Link
             to={cta.to}
@@ -121,6 +122,94 @@ export function SiteHeader({
         )}
       </nav>
     </header>
+  )
+}
+
+/**
+ * The site nav on phones: a menu button that opens a panel under the header with
+ * every section, GitHub and npm, and the page's call to action. The parent header
+ * must be `relative`. Closes on Escape, outside click and navigation.
+ */
+export function MobileMenu({ current, cta, className }: { current?: Section; cta?: { label: string; to: string }; className?: string }) {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+  const { pathname } = useLocation()
+
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onDown = (e: PointerEvent) => root.current && !root.current.contains(e.target as Node) && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
+
+  return (
+    <div ref={root} className={className}>
+      <button
+        type="button"
+        aria-label={open ? 'Close menu' : 'Open menu'}
+        aria-expanded={open}
+        aria-controls="site-menu"
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          'relative grid size-10 place-items-center rounded-xl text-white ring-1 transition-colors',
+          open ? 'bg-white/15 ring-white/20' : 'bg-white/[.06] ring-white/12 hover:bg-white/10',
+        )}
+      >
+        <Menu size={18} className={cn('absolute transition-all duration-200', open ? 'scale-50 rotate-90 opacity-0' : 'opacity-100')} />
+        <X size={18} className={cn('absolute transition-all duration-200', open ? 'opacity-100' : 'scale-50 -rotate-90 opacity-0')} />
+      </button>
+
+      <div
+        id="site-menu"
+        inert={!open}
+        className={cn(
+          'absolute inset-x-3 top-[calc(100%-6px)] z-50 origin-top rounded-2xl p-1.5 text-white shadow-[0_30px_70px_-20px_rgba(0,0,0,.85)] ring-1 ring-white/12 backdrop-blur-xl transition-[opacity,transform] duration-200 ease-out',
+          open ? 'translate-y-0 scale-100 opacity-100' : 'pointer-events-none -translate-y-2 scale-[.98] opacity-0',
+        )}
+        style={{ background: `${INK}f2` }}
+      >
+        <nav aria-label="Site">
+          {siteNav.map((item) => {
+            const here = item.id === current
+            return (
+              <Link
+                key={item.id}
+                to={item.to}
+                aria-current={here ? 'page' : undefined}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  'flex h-12 items-center gap-3 rounded-xl px-3.5 text-[16px] font-medium transition-colors',
+                  here ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/[.06] hover:text-white',
+                )}
+              >
+                <span className={cn('size-1.5 rounded-full', !here && 'bg-white/20')} style={here ? { background: spectrum() } : undefined} />
+                {item.label}
+                <ChevronRight size={16} className="ml-auto text-white/25" />
+              </Link>
+            )
+          })}
+        </nav>
+        <div className="mt-1.5 flex items-center gap-2 border-t border-white/[.08] px-1.5 pt-2 pb-0.5">
+          <SourceLinks />
+          {cta && (
+            <Link
+              to={cta.to}
+              onClick={() => setOpen(false)}
+              className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-[14px] font-semibold text-[#121316]"
+            >
+              {cta.label}
+              <ArrowUpRight size={14} />
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }
 
