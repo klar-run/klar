@@ -7,6 +7,8 @@ import type { Theme } from '@/lib/theme'
 import { cn } from '@/lib/cn'
 import { brand, shadcnAdd } from '@/brand'
 import { INK } from '@/pages/landing/shared'
+import { PmTabs } from '@/pages/guide/parts'
+import { forPm, usePm } from '@/lib/pm'
 import { isCollection, sourceMeta, type ChartMeta } from './meta'
 import { chartPath, kindById, kindPath, neighbours, related, useModel, type Model } from './atlas'
 import { getTable } from './loaders'
@@ -327,11 +329,22 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   )
 }
 
-function Code({ text, className }: { text: string; className?: string }) {
+function Code({ text: raw, className }: { text: string; className?: string }) {
+  const [pm] = usePm()
+  // Install commands get pnpm · npm · yarn · bun tabs; code snippets keep the floating copy button.
+  const terminal = /^(npx|npm i) /.test(raw)
+  const text = terminal ? forPm(raw, pm) : raw
   return (
     <div className={cn('relative overflow-hidden rounded-2xl text-white', className)} style={{ background: INK, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.1)' }}>
-      <CopyButton text={text} label="Copy code" onDark className="absolute top-2.5 right-2.5 bg-[#0d0e10]/80 backdrop-blur" />
-      <pre className="scroll-thin max-h-[420px] overflow-auto p-5 pr-24 font-mono text-[12.5px] leading-[1.7] text-white/85 [scrollbar-color:rgba(255,255,255,.2)_transparent]">
+      {terminal ? (
+        <div className="flex h-10 items-center justify-between gap-3 border-b border-white/[.08] px-1.5">
+          <PmTabs />
+          <CopyButton text={text} label="Copy command" onDark />
+        </div>
+      ) : (
+        <CopyButton text={text} label="Copy code" onDark className="absolute top-2.5 right-2.5 bg-[#0d0e10]/80 backdrop-blur" />
+      )}
+      <pre className={cn('scroll-thin max-h-[420px] overflow-auto p-5 font-mono text-[12.5px] leading-[1.7] text-white/85 [scrollbar-color:rgba(255,255,255,.2)_transparent]', !terminal && 'pr-24')}>
         <code>
           {text.split('\n').map((line, i) => (
             <span key={i} className="block min-h-[1.7em]">

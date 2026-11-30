@@ -2,6 +2,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/cn'
+import { PMS, forPm, usePm } from '@/lib/pm'
 import { INK } from '../landing/shared'
 import { CopyButton } from '../landing/UseWithAI'
 
@@ -43,12 +44,38 @@ export function Faq({ q, children }: { q: string; children: ReactNode }) {
   )
 }
 
-/** A dark code block with a copy button and a little syntax colour. */
-export function CodeBlock({ code, title, className }: { code: string; title?: string; className?: string }) {
+/** pnpm · npm · yarn · bun switch for dark code headers. The choice is shared by every snippet on the site. */
+export function PmTabs({ className }: { className?: string }) {
+  const [pm, setPm] = usePm()
+  return (
+    <div role="tablist" aria-label="Package manager" className={cn('flex items-center gap-0.5', className)}>
+      {PMS.map((p) => (
+        <button
+          key={p}
+          type="button"
+          role="tab"
+          aria-selected={p === pm}
+          onClick={() => setPm(p)}
+          className={cn(
+            'h-7 rounded-md px-2 font-mono text-[12px] transition-colors',
+            p === pm ? 'bg-white/[.12] text-white' : 'text-white/40 hover:text-white/75',
+          )}
+        >
+          {p}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** A dark code block with a copy button and a little syntax colour. `pm` adds package-manager tabs to a terminal snippet. */
+export function CodeBlock({ code: raw, title, className, pm: withPm }: { code: string; title?: string; className?: string; pm?: boolean }) {
+  const [pm] = usePm()
+  const code = withPm ? forPm(raw, pm) : raw
   return (
     <div className={cn('overflow-hidden rounded-2xl text-white', className)} style={{ background: INK, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.1)' }}>
-      <div className="flex h-10 items-center justify-between gap-3 border-b border-white/[.08] pr-1.5 pl-4">
-        <span className="truncate font-mono text-[12px] text-white/40">{title ?? ''}</span>
+      <div className={cn('flex h-10 items-center justify-between gap-3 border-b border-white/[.08] pr-1.5', withPm ? 'pl-1.5' : 'pl-4')}>
+        {withPm ? <PmTabs /> : <span className="truncate font-mono text-[12px] text-white/40">{title ?? ''}</span>}
         <CopyButton value={code} dark />
       </div>
       <pre className="scrollbar-none overflow-x-auto p-4 font-mono text-[12.5px] leading-[1.75] text-white/85">
@@ -67,13 +94,13 @@ export function CodeBlock({ code, title, className }: { code: string; title?: st
 /* Just enough colour to read the snippets: comments, keywords, strings, tags, shell prompts. */
 function tint(line: string): ReactNode {
   if (/^\s*(\/\/|#|\/\*|\*)/.test(line)) return <span className="text-white/35">{line}</span>
-  const parts = line.split(/('[^']*'|"[^"]*"|\b(?:import|from|export|const|return|function|npm|npx|pnpm)\b|<\/?[A-Z][\w.]*|@import|@source)/g)
+  const parts = line.split(/('[^']*'|"[^"]*"|\b(?:import|from|export|const|return|function|npm|npx|pnpm|yarn|bunx|bun)\b|<\/?[A-Z][\w.]*|@import|@source)/g)
   return parts.map((p, i) =>
     /^['"]/.test(p) ? (
       <span key={i} className="text-[#9bd9a4]">{p}</span>
     ) : /^(import|from|export|const|return|function|@import|@source)$/.test(p) ? (
       <span key={i} className="text-white/45">{p}</span>
-    ) : /^(npm|npx|pnpm)$/.test(p) ? (
+    ) : /^(npm|npx|pnpm|yarn|bunx|bun)$/.test(p) ? (
       <span key={i} className="text-[#f5c97a]">{p}</span>
     ) : /^<\/?[A-Z]/.test(p) ? (
       <span key={i} className="text-[#8fb8ff]">{p}</span>

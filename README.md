@@ -101,11 +101,13 @@ export function Revenue() {
 Copies one chart, and only the files it needs, into `components/klar/`:
 
 ```bash
-npx shadcn@latest add https://klar.run/r/fin-candlestick.json
+npx shadcn@latest add @klar/fin-candlestick
 ```
 
-Every chart page in the [atlas](https://klar.run/charts) shows its command. Whole dashboards install the
-same way, e.g. `https://klar.run/r/dashboard-halo.json`.
+`@klar` is in the [shadcn registry directory](https://ui.shadcn.com/docs/directory), so there is nothing to
+configure. Every chart page in the [atlas](https://klar.run/charts) shows its command. Whole dashboards install
+the same way, e.g. `@klar/dashboard-halo`. On an older CLI, use the full URL:
+`npx shadcn@latest add https://klar.run/r/fin-candlestick.json`.
 
 ### Your AI assistant (MCP)
 
