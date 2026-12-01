@@ -120,6 +120,9 @@ claude mcp add klar -- npx -y klar-mcp
 /plugin install klar --marketplace klar-run/klar
 ```
 
+<a href="https://cursor.com/en/install-mcp?name=klar&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImtsYXItbWNwIl19"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" height="32" alt="Add Klar MCP server to Cursor" /></a>
+<a href="https://insiders.vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522klar%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522-y%2522%252C%2522klar-mcp%2522%255D%257D"><img src="https://img.shields.io/badge/VS_Code-Install_Klar_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" height="32" alt="Install Klar MCP server in VS Code" /></a>
+
 Works with Cursor, VS Code, Windsurf, Claude Desktop and any MCP client. Then just ask: *"add a
 Kaplan–Meier chart of survival by arm to the trial page"*. [Setup for every tool →](https://klar.run/mcp)
 
