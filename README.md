@@ -22,6 +22,7 @@
 
 <p align="center">
   <a href="https://glama.ai/mcp/servers/klar-run/klar"><img src="https://glama.ai/mcp/servers/klar-run/klar/badges/score.svg" alt="Klar MCP server on Glama" /></a>
+  <a href="https://mcprush.com/to/klar-charts-mcp?ref=badge"><img src="https://mcprush.com/badge/klar-charts-mcp/score.svg" alt="Klar MCP server on mcprush: security grade A" /></a>
 </p>
 
 <p align="center">
