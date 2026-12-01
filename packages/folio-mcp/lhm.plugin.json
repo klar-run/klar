@@ -1,0 +1,416 @@
+{
+  "author": "klar-run",
+  "authorUrl": "https://github.com/klar-run",
+  "description": "MCP server for Klar: lets your coding assistant search 125 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.",
+  "homepage": "https://klar.run/mcp",
+  "identifier": "klar-run-klar",
+  "name": "Klar charts",
+  "prompts": [
+    {
+      "name": "add_chart",
+      "title": "Add a Klar chart",
+      "description": "Find the right Klar chart for what the user wants to show, install it into the current project, wire it up and feed it their data.",
+      "arguments": [
+        {
+          "name": "show",
+          "description": "What the chart should show, e.g. \"weekly signups by channel\" or \"survival by treatment arm\"",
+          "required": true
+        },
+        {
+          "name": "id",
+          "description": "Optional: a chart id from list_charts if you already know which one",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "replicate_dashboard",
+      "title": "Replicate a Klar dashboard",
+      "description": "Step-by-step instructions to bring one Klar dashboard into the current project and adapt it.",
+      "arguments": [
+        {
+          "name": "slug",
+          "description": "Slug or name. One of: orbit, lumen, hearth, beacon, meridian, recur, sentinel, cadence, atrium, fieldstone, halo, synapse",
+          "required": true
+        },
+        {
+          "name": "adapt_to",
+          "description": "Optional: the product/data it should be adapted to",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "resources": [],
+  "tags": [
+    "mcp",
+    "mcp-server",
+    "react",
+    "charts",
+    "svg",
+    "tailwindcss",
+    "shadcn",
+    "dashboard",
+    "data-visualization",
+    "claude",
+    "cursor"
+  ],
+  "tools": [
+    {
+      "name": "list_charts",
+      "title": "List Klar charts",
+      "description": "Lists Klar's 125 charts, one line each: id · name · collection (or the dashboard a bespoke chart belongs to) · kind · tags. With no arguments it returns ALL of them, compact enough to scan and choose from. Filters narrow the list; \"query\" is a fuzzy search over names, tags and descriptions (typos and partial words are fine). Start here when the user wants a chart.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text, e.g. \"survival curve\", \"funnel\", \"ohlc\", \"budget vs target\""
+          },
+          "tag": {
+            "type": "string",
+            "description": "Exact tag, e.g. \"funnel\", \"heatmap\", \"sankey\". See list_chart_tags"
+          },
+          "kind": {
+            "type": "string",
+            "description": "What the chart is for: time, comparison, part, distribution, relationship, flow, hierarchy, schedule, progress, space, markets, stats, micro"
+          },
+          "collection": {
+            "type": "string",
+            "description": "kit, basic, finance, science, bi, tech, dashboard; or a dashboard slug/name (e.g. \"halo\") for that dashboard's bespoke charts"
+          },
+          "standalone_only": {
+            "type": "boolean",
+            "description": "Only reusable charts that take their data through props (leaves out bespoke dashboard charts)"
+          },
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "description": "Maximum number of charts to return"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_chart",
+      "title": "Get one Klar chart",
+      "description": "Everything needed to use one chart: description, tags, its props (with comments) and data types taken from the component source, a usage example, the files and npm packages it needs, whether it is standalone, and for a bespoke chart the dashboard it belongs to. Accepts an id from list_charts, a short id (\"candlestick\"), a component name (\"KaplanMeier\") or a name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Chart id, e.g. \"fin-candlestick\", \"sci-kaplan-meier\", \"spend-sankey\""
+          },
+          "target_dir": {
+            "type": "string",
+            "default": "src/klar",
+            "description": "Install folder, used for the import paths in the example"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "install_chart",
+      "title": "Install Klar charts into a project",
+      "description": "Copies one or more charts into the project (default <project>/src/klar): each chart component plus exactly the files it imports, klar.css and ThemeScope. Rewrites imports to relative paths, never overwrites existing files unless overwrite is true, and adds the charts to the generated index.ts. Returns the files written, the npm packages still missing, the CSS import step, and an import line and usage snippet per chart. Does not copy the rest of the kit or any dashboard.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "description": "Absolute path to the project root (the folder with package.json)"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "Chart ids from list_charts, e.g. [\"fin-candlestick\", \"sci-kaplan-meier\"]"
+          },
+          "target_dir": {
+            "type": "string",
+            "default": "src/klar",
+            "description": "Folder inside the project to install into"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false,
+            "description": "Replace files that already exist (discards local edits to them)"
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": false,
+            "description": "Report what would be written without writing"
+          }
+        },
+        "required": [
+          "project_dir",
+          "ids"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_chart_tags",
+      "title": "List chart tags, kinds and collections",
+      "description": "The vocabulary for list_charts: every tag with the number of charts carrying it, plus the kinds, collections and dashboards with counts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "search",
+      "title": "Search charts and dashboards",
+      "description": "One fuzzy search across every chart and every dashboard, ranked together. Use it when you do not know whether the user means a single chart or a whole dashboard, e.g. \"freight\", \"retention\", \"latency heatmap\".",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text"
+          },
+          "limit": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "default": 12
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_dashboards",
+      "title": "List Klar dashboards",
+      "description": "Lists the 12 example dashboards built from the charts: product, purpose, category, default theme, accent and signature charts. Optional \"query\" (fuzzy over name, title, summary, category, signature charts) and \"category\" narrow the list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Free text, e.g. \"freight\", \"sales pipeline\", \"people\""
+          },
+          "category": {
+            "type": "string",
+            "description": "One of: Product, Health, Finance, Growth, Operations, People, AI"
+          }
+        },
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_dashboard",
+      "title": "Get a Klar dashboard",
+      "description": "Details for one dashboard: summary, signature charts, the ids of the charts it contains (each installable on its own with install_chart), its files with line counts, the kit modules it imports, and a preview screenshot. Accepts a slug (\"meridian\"), a product name (\"Meridian Freight\") or a description (\"freight control tower\").",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Dashboard slug or name. Slugs: orbit, lumen, hearth, beacon, meridian, recur, sentinel, cadence, atrium, fieldstone, halo, synapse"
+          },
+          "preview": {
+            "type": "string",
+            "enum": [
+              "default",
+              "light",
+              "dark",
+              "both",
+              "none"
+            ],
+            "default": "default",
+            "description": "Which screenshot(s) to include"
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "install_dashboards",
+      "title": "Install whole Klar dashboards into a project",
+      "description": "Copies the Klar kit and the chosen dashboards into the project (default <project>/src/klar), rewriting imports to relative paths and generating an index.ts. Dashboards can be given as slugs or names. Never overwrites existing files unless overwrite is true. Returns the files written and the remaining setup steps (packages to install, CSS import, render snippet). For a single chart use install_chart instead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "description": "Absolute path to the project root (the folder with package.json)"
+          },
+          "dashboards": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Slugs or names to install, or [\"all\"]. Empty installs only the kit. Slugs: orbit, lumen, hearth, beacon, meridian, recur, sentinel, cadence, atrium, fieldstone, halo, synapse"
+          },
+          "target_dir": {
+            "type": "string",
+            "default": "src/klar",
+            "description": "Folder inside the project to install into"
+          },
+          "include_kit": {
+            "type": "boolean",
+            "default": true,
+            "description": "Also copy the shared kit (needed the first time)"
+          },
+          "overwrite": {
+            "type": "boolean",
+            "default": false
+          },
+          "dry_run": {
+            "type": "boolean",
+            "default": false,
+            "description": "Report what would be written without writing"
+          }
+        },
+        "required": [
+          "project_dir"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "list_components",
+      "title": "List Klar kit components",
+      "description": "Lists the reusable kit modules (shell, UI, charts, lib) and what each file exports. For charts prefer list_charts, which has descriptions and tags.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "read_file",
+      "title": "Read a Klar source file",
+      "description": "Returns the source of one kit or dashboard file, e.g. \"components/charts/finance/Candlestick.tsx\", \"dashboards/orbit/index.tsx\" or \"klar.css\". Imports use the \"@/\" alias for the kit root; the install tools rewrite them to relative paths. Use it to study or adapt a file, not to copy it by hand.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path relative to the kit root (get_chart and get_dashboard list them)"
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    },
+    {
+      "name": "get_guide",
+      "title": "Get a Klar guide",
+      "description": "\"charts\": the end-to-end workflow for finding, choosing, installing and wiring a chart, with data-shaping tips. \"setup\": requirements, CSS wiring and rendering. \"design\": how to adapt a dashboard (brand, data, copy) and build new screens in the same style.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "enum": [
+              "charts",
+              "setup",
+              "design"
+            ]
+          }
+        },
+        "required": [
+          "topic"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "execution": {
+        "taskSupport": "forbidden"
+      }
+    }
+  ],
+  "version": "0.2.0"
+}
