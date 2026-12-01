@@ -122,6 +122,8 @@ claude mcp add klar -- npx -y klar-mcp
 Works with Cursor, VS Code, Windsurf, Claude Desktop and any MCP client. Then just ask: *"add a
 Kaplan–Meier chart of survival by arm to the trial page"*. [Setup for every tool →](https://klar.run/mcp)
 
+<a href="https://mcprush.com/to/klar-charts-mcp?ref=badge"><img src="https://mcprush.com/badge/klar-charts-mcp/card.svg" width="380" height="200" alt="Klar charts MCP server on mcprush: security grade A, no sign-in" loading="lazy" /></a>
+
 ## Twelve example dashboards
 
 Complete dashboards built from the charts, with layout, navigation and sample data. Install one as
