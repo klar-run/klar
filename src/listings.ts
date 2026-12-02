@@ -87,7 +87,7 @@ export const listings: Listing[] = [
     id: 'm8ven',
     name: 'M8ven Trust Index',
     what: 'Independent security and trust checks for MCP servers',
-    href: 'https://m8ven.ai/mcp/klar-run/klar',
+    href: 'https://m8ven.ai/mcp/klar-run-klar-xgqtqx',
     live: true,
   },
   {

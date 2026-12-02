@@ -23,7 +23,7 @@
 <p align="center">
   <a href="https://glama.ai/mcp/servers/klar-run/klar"><img src="https://glama.ai/mcp/servers/klar-run/klar/badges/score.svg" alt="Klar MCP server on Glama" /></a>
   <a href="https://mcprush.com/to/klar-charts-mcp?ref=badge"><img src="https://mcprush.com/badge/klar-charts-mcp/score.svg" alt="Klar MCP server on mcprush: security grade A" /></a>
-  <a href="https://m8ven.ai/mcp/klar-run/klar?s=readme"><img src="https://m8ven.ai/badge/mcp/klar-run/klar?variant=verified" alt="Klar MCP server on the M8ven Trust Index" /></a>
+  <a href="https://m8ven.ai/mcp/klar-run-klar-xgqtqx?s=readme"><img src="https://m8ven.ai/badge/mcp/klar-run-klar-xgqtqx?variant=verified&v=3eb867f68097f7f1b9e7c4250c1dd3f0" alt="M8ven Verified" /></a>
   <a href="https://mcpservers.org/servers/klar-run/klar"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" /></a>
 </p>
 
