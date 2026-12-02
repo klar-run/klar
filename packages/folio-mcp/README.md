@@ -1,5 +1,7 @@
 # Klar MCP server
 
+[![Klar MCP server on mcprush: security grade A](https://mcprush.com/badge/klar-charts-mcp/score.svg)](https://mcprush.com/to/klar-charts-mcp?ref=badge)
+
 **Website:** [klar.run](https://klar.run) · **Docs:** [klar.run/mcp](https://klar.run/mcp) · **Source:** [github.com/klar-run/klar](https://github.com/klar-run/klar)
 
 Add **Klar charts** to your own project from your coding tool. Ask your AI assistant for a chart in
