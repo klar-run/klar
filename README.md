@@ -28,6 +28,11 @@
 </p>
 
 <p align="center">
+  <a href="https://klar.run/video/klar.mp4"><img src="public/video/klar.gif" width="480" alt="Klar in 23 seconds: a bar chart morphing through Klar's chart types" /></a><br />
+  <sub><a href="https://klar.run/video/klar.mp4">Watch with sound ▸</a></sub>
+</p>
+
+<p align="center">
   <a href="https://klar.run/charts"><b>Chart atlas</b></a> ·
   <a href="https://klar.run/docs"><b>Docs</b></a> ·
   <a href="https://klar.run/dashboards"><b>Dashboards</b></a> ·
