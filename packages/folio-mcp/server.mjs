@@ -56,7 +56,7 @@ server.registerTool(
       standalone_only: z.boolean().optional().describe('Only reusable charts that take their data through props (leaves out bespoke dashboard charts)'),
       limit: z.number().int().positive().optional().describe('Maximum number of charts to return'),
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ query, tag, kind, collection, standalone_only, limit }) => {
     const filtered = !!(query || tag || kind || collection || standalone_only)
@@ -90,7 +90,7 @@ server.registerTool(
       id: z.string().describe('Chart id, e.g. "fin-candlestick", "sci-kaplan-meier", "spend-sankey"'),
       target_dir: z.string().default('src/klar').describe('Install folder, used for the import paths in the example'),
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ id, target_dir }) => {
     const { chart, candidates } = resolveChart(manifest, id)
@@ -118,7 +118,7 @@ server.registerTool(
       overwrite: z.boolean().default(false).describe('Replace files that already exist (discards local edits to them)'),
       dry_run: z.boolean().default(false).describe('Report what would be written without writing'),
     },
-    annotations: { destructiveHint: false, idempotentHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ project_dir, ids, target_dir, overwrite, dry_run }) => {
     if (!existsSync(project_dir)) return fail(`Project folder not found: ${project_dir}`)
@@ -162,7 +162,7 @@ server.registerTool(
     title: 'List chart tags, kinds and collections',
     description: 'The vocabulary for list_charts: every tag with the number of charts carrying it, plus the kinds, collections and dashboards with counts.',
     inputSchema: {},
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async () => {
     const t = tagCounts(manifest)
@@ -190,7 +190,7 @@ server.registerTool(
       query: z.string().describe('Free text'),
       limit: z.number().int().positive().default(12),
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ query, limit }) => {
     const found = searchAll(catalog, manifest, query, limit)
@@ -214,7 +214,7 @@ server.registerTool(
       query: z.string().optional().describe('Free text, e.g. "freight", "sales pipeline", "people"'),
       category: z.string().optional().describe(`One of: ${[...new Set(catalog.dashboards.map((d) => d.category))].join(', ')}`),
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ query, category }) => {
     const found = searchDashboards(catalog, { query, category })
@@ -250,7 +250,7 @@ server.registerTool(
       slug: z.string().describe(`Dashboard slug or name. Slugs: ${slugs.join(', ')}`),
       preview: z.enum(['default', 'light', 'dark', 'both', 'none']).default('default').describe('Which screenshot(s) to include'),
     },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ slug, preview }) => {
     const { d, error } = findDashboard(slug)
@@ -297,7 +297,7 @@ server.registerTool(
       overwrite: z.boolean().default(false),
       dry_run: z.boolean().default(false).describe('Report what would be written without writing'),
     },
-    annotations: { destructiveHint: false, idempotentHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ project_dir, dashboards, target_dir, include_kit, overwrite, dry_run }) => {
     if (!existsSync(project_dir)) return fail(`Project folder not found: ${project_dir}`)
@@ -328,7 +328,7 @@ server.registerTool(
     title: 'List Klar kit components',
     description: 'Lists the reusable kit modules (shell, UI, charts, lib) and what each file exports. For charts prefer list_charts, which has descriptions and tags.',
     inputSchema: {},
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async () => {
     const out = catalog.kit.map((m) => `## ${m.module}\n` + m.files.map((f) => `- ${f.path}: ${f.exports.join(', ')}`).join('\n'))
@@ -343,7 +343,7 @@ server.registerTool(
     description:
       'Returns the source of one kit or dashboard file, e.g. "components/charts/finance/Candlestick.tsx", "dashboards/orbit/index.tsx" or "klar.css". Imports use the "@/" alias for the kit root; the install tools rewrite them to relative paths. Use it to study or adapt a file, not to copy it by hand.',
     inputSchema: { path: z.string().describe('Path relative to the kit root (get_chart and get_dashboard list them)') },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ path }) => {
     const abs = resolve(KIT, normalize(path))
@@ -362,7 +362,7 @@ server.registerTool(
     description:
       '"charts": the end-to-end workflow for finding, choosing, installing and wiring a chart, with data-shaping tips. "setup": requirements, CSS wiring and rendering. "design": how to adapt a dashboard (brand, data, copy) and build new screens in the same style.',
     inputSchema: { topic: z.enum(['charts', 'setup', 'design']) },
-    annotations: { readOnlyHint: true },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ topic }) => ok(readFileSync(join(DOCS, GUIDES[topic]), 'utf8')),
 )

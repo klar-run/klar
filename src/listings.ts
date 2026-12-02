@@ -76,6 +76,27 @@ export const listings: Listing[] = [
     href: 'https://glama.ai/mcp/servers/klar-run/klar',
     live: true,
   },
+  {
+    id: 'mcprush',
+    name: 'mcprush',
+    what: 'MCP server directory, security grade A',
+    href: 'https://mcprush.com/to/klar-charts-mcp?ref=site',
+    live: true,
+  },
+  {
+    id: 'm8ven',
+    name: 'M8ven Trust Index',
+    what: 'Independent security and trust checks for MCP servers',
+    href: 'https://m8ven.ai/mcp/klar-run/klar',
+    live: true,
+  },
+  {
+    id: 'mcpservers',
+    name: 'mcpservers.org',
+    what: 'MCP server directory',
+    href: 'https://mcpservers.org/servers/klar-run/klar',
+    live: true,
+  },
 ]
 
 export const liveListings = listings.filter((l) => l.live)
