@@ -18,8 +18,7 @@ export function AtlasHero() {
     <div className="mx-auto max-w-[1600px] px-4 pt-10 pb-12 sm:px-6 sm:pt-14 sm:pb-14">
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-end">
         <div>
-          <p className="font-mono text-[12.5px] tracking-tight text-white/45">Klar / {model.charts.length} charts, all live</p>
-          <h1 className="mt-4 font-display text-[52px] leading-[0.94] font-semibold tracking-[-0.052em] sm:text-[76px] lg:text-[92px]">The chart atlas</h1>
+          <h1 className="font-display text-[52px] leading-[0.94] font-semibold tracking-[-0.052em] sm:text-[76px] lg:text-[92px]">The chart atlas</h1>
           <p className="mt-6 max-w-[520px] text-[17px] leading-[1.6] text-white/60">
             Every chart in Klar, drawn by the real components from real data. Browse by collection, by the product a chart was made for, or by the question it answers.
           </p>

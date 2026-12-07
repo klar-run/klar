@@ -5,3 +5,5 @@ export { YieldCurve, yieldCurveToRows, type Tenor, type YieldCurveProps, type Yi
 export { MarketTreemap, marketTreemapToRows, squarify, type MarketTreemapProps, type Rect, type TreemapSector, type TreemapTicker } from './MarketTreemap'
 export { VolSurface, volSurfaceToRows, type VolExpiry, type VolSurfaceProps } from './VolSurface'
 export { CorrelationMatrix, clusterCorrelation, correlationMatrixToRows, type CorrAsset, type CorrelationMatrixProps } from './CorrelationMatrix'
+export { MonthlyReturns, monthlyReturnsToRows, monthlyFromPrices, annualReturns, compound, monthlyStats, maxDrawdownOf, type MonthlyReturn, type PricePoint, type AnnualReturn, type MonthlyStats, type MonthlyReturnsProps } from './MonthlyReturns'
+export { OptionPayoff, optionPayoffToRows, bsPrice, bsGreeks, payoffAtExpiry, valueToday, strategyGreeks, breakevens, payoffExtremes, netPremium, type OptionLeg, type BsInput, type Greeks, type OptionPayoffProps } from './OptionPayoff'

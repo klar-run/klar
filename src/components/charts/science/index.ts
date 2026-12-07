@@ -23,3 +23,7 @@ export { TernaryPlot, ternaryPlotToRows, ternaryToXY, xyToTernary, pointInPolygo
 export { QQPlot, qqPlotToRows, qqFit, shapiroWilk, lilliefors, type QQGroup, type QQPlotProps, type QQFit, type ShapiroWilk, type Lilliefors } from './QQPlot'
 export { BlandAltman, blandAltmanToRows, blandAltman, type BlandAltmanPair, type BlandAltmanScale, type BlandAltmanStats, type BlandAltmanProps } from './BlandAltman'
 export { DoseResponse, doseResponseToRows, fitFourPL, fourPL, type DoseCompound, type DosePoint, type FourPLParams, type FourPLFit, type DoseResponseProps } from './DoseResponse'
+export { RocPrCurve, rocPrCurveToRows, rocCurve, prCurve, auc, rocAuc, averagePrecision, evaluateClassifier, type RocPrCurveProps, type ClassifierScores, type BinaryLabel, type RocPoint, type PrPoint, type OperatingPoint, type ClassifierEval } from './RocPrCurve'
+export { ConfusionMatrix, confusionMatrixToRows, confusionFromPairs, confusionStats, cohenKappa, normalizeConfusion, type ConfusionMatrixProps, type ClassMetrics, type ConfusionStats } from './ConfusionMatrix'
+export { ContourDensity, contourDensityToRows, kde2d, scottBandwidth2d, contourRings, hdrThresholds, gridAt, ringArea, type Grid2d, type ContourDensityProps, type ContourGroup } from './ContourDensity'
+export { UpSetPlot, upSetPlotToRows, upsetIntersections, membershipToSets, type UpSetPlotProps, type UpSetSet, type UpSetIntersection, type UpSetResult } from './UpSetPlot'

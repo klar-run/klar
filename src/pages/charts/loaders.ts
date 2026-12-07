@@ -30,18 +30,26 @@ const loaders: Record<Source, () => Promise<Loaded>> = {
   halo: () => spec(import('./specimens/halo')),
   synapse: () => spec(import('./specimens/synapse')),
   basic: loadBasic,
-  finance: () => import('./advanced/finance').then((m) => ({ renders: m.financeRenders, tables: m.financeTables })),
+  finance: () =>
+    Promise.all([import('./advanced/finance'), import('./advanced/finance-b')]).then(([a, b]) => ({
+      renders: { ...a.financeRenders, ...b.financeBRenders },
+      tables: { ...a.financeTables, ...b.financeBTables },
+    })),
   science: () =>
-    Promise.all([import('./advanced/science'), import('./advanced/science-b'), import('./advanced/science-c'), import('./advanced/science-d')]).then(([a, b, c, d]) => ({
-      renders: { ...a.scienceRenders, ...b.scienceBRenders, ...c.scienceCRenders, ...d.scienceDRenders },
-      tables: { ...a.scienceTables, ...b.scienceBTables, ...c.scienceCTables, ...d.scienceDTables },
+    Promise.all([import('./advanced/science'), import('./advanced/science-b'), import('./advanced/science-c'), import('./advanced/science-d'), import('./advanced/science-e')]).then(([a, b, c, d, e]) => ({
+      renders: { ...a.scienceRenders, ...b.scienceBRenders, ...c.scienceCRenders, ...d.scienceDRenders, ...e.scienceERenders },
+      tables: { ...a.scienceTables, ...b.scienceBTables, ...c.scienceCTables, ...d.scienceDTables, ...e.scienceETables },
     })),
   bi: () =>
-    Promise.all([import('./advanced/bi'), import('./advanced/bi-b'), import('./advanced/bi-c')]).then(([a, b, c]) => ({
-      renders: { ...a.biRenders, ...b.biBRenders, ...c.biCRenders },
-      tables: { ...a.biTables, ...b.biBTables, ...c.biCTables },
+    Promise.all([import('./advanced/bi'), import('./advanced/bi-b'), import('./advanced/bi-c'), import('./advanced/bi-d'), import('./advanced/bi-e')]).then(([a, b, c, d, e]) => ({
+      renders: { ...a.biRenders, ...b.biBRenders, ...c.biCRenders, ...d.biDRenders, ...e.biERenders },
+      tables: { ...a.biTables, ...b.biBTables, ...c.biCTables, ...d.biDTables, ...e.biETables },
     })),
-  tech: () => import('./advanced/tech').then((m) => ({ renders: m.techRenders, tables: m.techTables })),
+  tech: () =>
+    Promise.all([import('./advanced/tech'), import('./advanced/tech-b'), import('./advanced/tech-c')]).then(([a, b, c]) => ({
+      renders: { ...a.techRenders, ...b.techBRenders, ...c.techCRenders },
+      tables: { ...a.techTables, ...b.techBTables, ...c.techCTables },
+    })),
 }
 
 const started = new Map<Source, Promise<void>>()

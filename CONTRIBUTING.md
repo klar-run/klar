@@ -5,7 +5,7 @@ the shadcn registry and the MCP server are built, and how to test. User docs liv
 [klar.run/docs](https://klar.run/docs). Every public name (npm packages, registry namespace, site URL,
 contact) lives in [`brand.config.mjs`](brand.config.mjs).
 
-A library of 125 charts drawn directly in SVG with React (no chart library underneath), each designed
+A library of 145 charts drawn directly in SVG with React (no chart library underneath), each designed
 for light and dark, plus twelve complete example dashboards built from them. MIT licensed.
 
 Three ways to get the charts, all generated from `src/`:

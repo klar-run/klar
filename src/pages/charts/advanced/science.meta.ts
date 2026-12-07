@@ -2,6 +2,7 @@ import type { ChartMeta } from '../meta'
 import { scienceBMeta } from './science-b.meta'
 import { scienceCMeta } from './science-c.meta'
 import { scienceDMeta } from './science-d.meta'
+import { scienceEMeta } from './science-e.meta'
 
 /* Metadata only: what the navigation, search and overview need. The specimens
    themselves live in ./science.tsx and load with the science pages. */
@@ -116,4 +117,4 @@ const scienceMetaA: ChartMeta[] = [
 ]
 
 /** The original set first, then the later sets (their own .meta.ts files). */
-export const scienceMeta: ChartMeta[] = [...scienceMetaA, ...scienceBMeta, ...scienceCMeta, ...scienceDMeta]
+export const scienceMeta: ChartMeta[] = [...scienceMetaA, ...scienceBMeta, ...scienceCMeta, ...scienceDMeta, ...scienceEMeta]

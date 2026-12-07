@@ -6,7 +6,7 @@
 // Items
 //   theme              ThemeScope + the small lib it needs; adds `@import '<npm>/theme.css'` to the
 //                      project's Tailwind stylesheet (tokens come from the npm package)
-//   <chart-id>         one per chart (≈125): exactly the files that chart imports
+//   <chart-id>         one per chart (≈145): exactly the files that chart imports
 //   dashboard-<slug>   one per example dashboard (12): the dashboard folder + the kit files it uses
 //   charts             every standalone chart in one go
 //

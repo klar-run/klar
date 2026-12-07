@@ -197,7 +197,7 @@ Example for *"Use Klar to add a Kaplan–Meier chart to this page"*:
 
 ```text
 → list_charts({ "query": "kaplan meier" })
-  1 chart, best match first (of 125):
+  1 chart, best match first (of 145):
   sci-kaplan-meier · Kaplan–Meier survival · science · stats · kaplan-meier, survival, step-line, confidence-interval, clinical, censoring, log-rank
 
 → get_chart({ "id": "sci-kaplan-meier" })

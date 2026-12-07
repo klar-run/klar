@@ -5,7 +5,7 @@
 <h1 align="center">Klar</h1>
 
 <p align="center">
-  <strong>125 React charts, drawn by hand in plain SVG.</strong><br />
+  <strong>145 React charts, drawn by hand in plain SVG.</strong><br />
   No chart library underneath. Light and dark. Free and open source.
 </p>
 
@@ -40,7 +40,7 @@
 </p>
 
 <p align="center">
-  <a href="https://klar.run"><img src="public/og.png" alt="Klar: 125 charts, drawn by hand" /></a>
+  <a href="https://klar.run"><img src="public/og.png" alt="Klar: 145 charts, drawn by hand" /></a>
 </p>
 
 ## Why Klar
@@ -74,7 +74,7 @@
   </tr>
 </table>
 
-<p align="center"><a href="https://klar.run/charts">See all 125 charts live →</a></p>
+<p align="center"><a href="https://klar.run/charts">See all 145 charts live →</a></p>
 
 ## Install
 

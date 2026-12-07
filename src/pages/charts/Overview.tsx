@@ -180,7 +180,7 @@ function ProductCard({ set }: { set: AtlasSet }) {
           decoding="async"
           width={800}
           height={500}
-          className="absolute inset-x-0 top-0 w-full transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+          className="absolute inset-x-0 top-0 w-full scale-[1.025] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
         />
         <span aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-(--a-line)" />
       </span>
