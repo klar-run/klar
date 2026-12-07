@@ -60,7 +60,7 @@ export const groups: Group[] = [
     accent: '#3366ff',
     theme: 'light',
     blurb:
-      'The everyday set, done properly: lines, bars, areas, donuts, gauges and meters, with axes, legends, tooltips and locale-aware numbers built in.',
+      'The everyday set, done properly: lines, bars, areas, donuts, beeswarms, small multiples and error bars, with axes, legends, tooltips and locale-aware numbers built in.',
     plates: ['basic-funnel', 'kit-hatch-columns', 'basic-waterfall', 'basic-box-plot'],
   },
   {
@@ -70,7 +70,7 @@ export const groups: Group[] = [
     accent: accent('finance', '#16a34a'),
     theme: 'dark',
     blurb:
-      'The vocabulary of a trading desk: candlesticks with volume and Bollinger bands, order-book depth, yield curves and a volatility surface.',
+      'The vocabulary of a trading desk: candlesticks with volume and Bollinger bands, order-book depth, yield curves, a volatility surface, monthly returns and option payoffs.',
     plates: ['fin-candlestick', 'fin-vol-surface', 'fin-order-book', 'fin-treemap'],
   },
   {
@@ -80,8 +80,8 @@ export const groups: Group[] = [
     accent: accent('science', '#8b5cf6'),
     theme: 'light',
     blurb:
-      'Figures that hold up in review: Kaplan–Meier curves with at-risk tables, volcano and Manhattan plots, clustered heatmaps, PCA biplots, dose–response fits and a spectrogram.',
-    plates: ['sci-volcano', 'sci-kaplan-meier', 'sci-pca-biplot', 'sci-spectrogram'],
+      'Figures that hold up in review: Kaplan–Meier curves with at-risk tables, volcano and Manhattan plots, clustered heatmaps, PCA biplots, dose–response fits, ROC curves and confusion matrices for model evals.',
+    plates: ['sci-volcano', 'sci-kaplan-meier', 'sci-roc-pr', 'sci-pca-biplot'],
   },
   {
     id: 'bi',
@@ -90,8 +90,8 @@ export const groups: Group[] = [
     accent: accent('bi', '#f59e0b'),
     theme: 'light',
     blurb:
-      'For the Monday review: IBCS variance against plan, forecast bands, control charts, tornado sensitivity, a decomposition tree, bullet graphs and a Pareto.',
-    plates: ['bi-variance', 'bi-forecast-band', 'bi-control-chart', 'bi-bump'],
+      'For the Monday review: IBCS variance against plan, forecast bands, control charts, tornado sensitivity, choropleth and symbol maps, a decomposition tree and a Pareto.',
+    plates: ['bi-variance', 'bi-choropleth', 'bi-forecast-band', 'bi-control-chart'],
   },
   {
     id: 'tech',
@@ -100,7 +100,7 @@ export const groups: Group[] = [
     accent: accent('tech', '#06b6d4'),
     theme: 'dark',
     blurb:
-      'For people who read profiles and traces: flame graphs, chord and network diagrams, a dependency Gantt and multi-level Sankeys.',
+      'For people who read profiles and traces: flame graphs, chord and network diagrams, a dependency Gantt, burndowns, cumulative flow and latency CDFs.',
     plates: ['tech-flame-graph', 'tech-chord', 'tech-sankey', 'tech-dendrogram'],
   },
 ]

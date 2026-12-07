@@ -1,7 +1,7 @@
 {
   "author": "klar-run",
   "authorUrl": "https://github.com/klar-run",
-  "description": "MCP server for Klar: lets your coding assistant search 125 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.",
+  "description": "MCP server for Klar: lets your coding assistant search 145 hand-drawn React charts and 12 example dashboards, pick one for your data and install it into your project.",
   "homepage": "https://klar.run/mcp",
   "identifier": "klar-run-klar",
   "name": "Klar charts",
@@ -59,7 +59,7 @@
     {
       "name": "list_charts",
       "title": "List Klar charts",
-      "description": "Lists Klar's 125 charts, one line each: id · name · collection (or the dashboard a bespoke chart belongs to) · kind · tags. With no arguments it returns ALL of them, compact enough to scan and choose from. Filters narrow the list; \"query\" is a fuzzy search over names, tags and descriptions (typos and partial words are fine). Start here when the user wants a chart.",
+      "description": "Lists Klar's 145 charts, one line each: id · name · collection (or the dashboard a bespoke chart belongs to) · kind · tags. With no arguments it returns ALL of them, compact enough to scan and choose from. Filters narrow the list; \"query\" is a fuzzy search over names, tags and descriptions (typos and partial words are fine). Start here when the user wants a chart.",
       "inputSchema": {
         "type": "object",
         "properties": {

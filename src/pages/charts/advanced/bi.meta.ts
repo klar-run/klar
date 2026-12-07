@@ -1,6 +1,8 @@
 import type { ChartMeta } from '../meta'
 import { biBMeta } from './bi-b.meta'
 import { biCMeta } from './bi-c.meta'
+import { biDMeta } from './bi-d.meta'
+import { biEMeta } from './bi-e.meta'
 
 /* Metadata only: what the navigation, search and overview need. The specimens
    themselves live in ./bi.tsx and load with the bi pages. */
@@ -102,4 +104,4 @@ const biMetaA: ChartMeta[] = [
 ]
 
 /** The original set first, then the later sets (their own .meta.ts files). */
-export const biMeta: ChartMeta[] = [...biMetaA, ...biBMeta, ...biCMeta]
+export const biMeta: ChartMeta[] = [...biMetaA, ...biBMeta, ...biCMeta, ...biDMeta, ...biEMeta]

@@ -1,11 +1,12 @@
 import type { ChartMeta } from '../meta'
+import { financeBMeta } from './finance-b.meta'
 
 /* Metadata only: what the navigation, search and overview need. The specimens
    themselves live in ./finance.tsx and load with the finance pages. */
 
 const F = (file: string) => `src/components/charts/finance/${file}.tsx`
 
-export const financeMeta: ChartMeta[] = [
+const financeMetaA: ChartMeta[] = [
   {
     id: 'fin-candlestick',
     name: 'Candlestick with volume',
@@ -98,3 +99,6 @@ export const financeMeta: ChartMeta[] = [
     h: 610,
   },
 ]
+
+/** The original set first, then the later sets (their own .meta.ts files). */
+export const financeMeta: ChartMeta[] = [...financeMetaA, ...financeBMeta]

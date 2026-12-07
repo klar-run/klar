@@ -2,13 +2,13 @@
   "name": "klar",
   "owner": { "name": "Klar", "email": "hello@qtech.ee", "url": "https://klar.run" },
   "metadata": {
-    "description": "Hand-drawn React charts for Claude Code: search 125 SVG charts and 12 dashboards, then install the one that fits your data."
+    "description": "Hand-drawn React charts for Claude Code: search 145 SVG charts and 12 dashboards, then install the one that fits your data."
   },
   "plugins": [
     {
       "name": "klar",
       "source": "./plugins/klar",
-      "description": "Find, install and wire Klar's 125 hand-drawn React charts (candlestick, Kaplan–Meier, flame graph, Sankey and the everyday ones) and 12 example dashboards into your project.",
+      "description": "Find, install and wire Klar's 145 hand-drawn React charts (candlestick, Kaplan–Meier, flame graph, Sankey and the everyday ones) and 12 example dashboards into your project.",
       "category": "development",
       "homepage": "https://klar.run",
       "keywords": ["react", "charts", "svg", "data-visualization", "dashboard", "shadcn", "tailwindcss"]

@@ -8,23 +8,37 @@
  */
 import type { ReactNode } from 'react'
 import { baseMeta, type ChartEntry } from './meta'
-import { financeCharts } from './advanced/finance'
+import { financeCharts, financeRenders } from './advanced/finance'
 import { scienceCharts, scienceRenders } from './advanced/science'
 import { biCharts, biRenders } from './advanced/bi'
 import type { ChartMeta, ChartTable } from './meta'
-import { techCharts } from './advanced/tech'
+import { techCharts, techRenders } from './advanced/tech'
 import { basicChartsA } from './advanced/basic-a'
 import { basicChartsB } from './advanced/basic-b'
 import { scienceBRenders, scienceBTables } from './advanced/science-b'
 import { scienceCRenders, scienceCTables } from './advanced/science-c'
 import { scienceDRenders, scienceDTables } from './advanced/science-d'
+import { scienceERenders, scienceETables } from './advanced/science-e'
 import { biBRenders, biBTables } from './advanced/bi-b'
 import { biCRenders, biCTables } from './advanced/bi-c'
+import { biDRenders, biDTables } from './advanced/bi-d'
+import { biERenders, biETables } from './advanced/bi-e'
+import { basicCRenders, basicCTables } from './advanced/basic-c'
+import { techBRenders, techBTables } from './advanced/tech-b'
+import { techCRenders, techCTables } from './advanced/tech-c'
+import { financeBRenders, financeBTables } from './advanced/finance-b'
 import { scienceBMeta } from './advanced/science-b.meta'
 import { scienceCMeta } from './advanced/science-c.meta'
 import { scienceDMeta } from './advanced/science-d.meta'
+import { scienceEMeta } from './advanced/science-e.meta'
 import { biBMeta } from './advanced/bi-b.meta'
 import { biCMeta } from './advanced/bi-c.meta'
+import { biDMeta } from './advanced/bi-d.meta'
+import { biEMeta } from './advanced/bi-e.meta'
+import { basicCMeta } from './advanced/basic-c.meta'
+import { techBMeta } from './advanced/tech-b.meta'
+import { techCMeta } from './advanced/tech-c.meta'
+import { financeBMeta } from './advanced/finance-b.meta'
 import { renders as kit, tables as kitTables } from './specimens/kit'
 import { renders as orbit } from './specimens/orbit'
 import { renders as lumen } from './specimens/lumen'
@@ -48,11 +62,18 @@ const base: Record<string, () => ReactNode> = {
 }
 
 const later: [ChartMeta[], Record<string, () => ReactNode>, Record<string, ChartTable>][] = [
+  [basicCMeta, basicCRenders, basicCTables],
   [scienceBMeta, scienceBRenders, scienceBTables],
   [scienceCMeta, scienceCRenders, scienceCTables],
   [scienceDMeta, scienceDRenders, scienceDTables],
+  [scienceEMeta, scienceERenders, scienceETables],
   [biBMeta, biBRenders, biBTables],
   [biCMeta, biCRenders, biCTables],
+  [biDMeta, biDRenders, biDTables],
+  [biEMeta, biERenders, biETables],
+  [techBMeta, techBRenders, techBTables],
+  [techCMeta, techCRenders, techCTables],
+  [financeBMeta, financeBRenders, financeBTables],
 ]
 const laterCharts = (source: string): ChartEntry[] =>
   later.flatMap(([meta, renders, tables]) => meta.filter((m) => m.source === source).map((m) => ({ ...m, render: renders[m.id], table: tables[m.id] })))
@@ -61,10 +82,13 @@ export const catalog: ChartEntry[] = [
   ...baseMeta.map((m) => ({ ...m, render: base[m.id], table: kitTables[m.id] })),
   ...basicChartsA,
   ...basicChartsB,
-  ...financeCharts,
+  ...laterCharts('basic'),
+  ...financeCharts.filter((c) => financeRenders[c.id]),
+  ...laterCharts('finance'),
   ...scienceCharts.filter((c) => scienceRenders[c.id]),
   ...laterCharts('science'),
   ...biCharts.filter((c) => biRenders[c.id]),
   ...laterCharts('bi'),
-  ...techCharts,
+  ...techCharts.filter((c) => techRenders[c.id]),
+  ...laterCharts('tech'),
 ]

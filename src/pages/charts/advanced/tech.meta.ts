@@ -1,11 +1,13 @@
 import type { ChartMeta } from '../meta'
+import { techBMeta } from './tech-b.meta'
+import { techCMeta } from './tech-c.meta'
 
 /* Metadata only: what the navigation, search and overview need. The specimens
    themselves live in ./tech.tsx and load with the tech pages. */
 
 const F = (file: string) => `src/components/charts/tech/${file}.tsx`
 
-export const techMeta: ChartMeta[] = [
+const techMetaA: ChartMeta[] = [
   {
     id: 'tech-flame-graph',
     name: 'Flame graph',
@@ -98,3 +100,6 @@ export const techMeta: ChartMeta[] = [
     h: 640,
   },
 ]
+
+/** The original set first, then the later sets (their own .meta.ts files). */
+export const techMeta: ChartMeta[] = [...techMetaA, ...techBMeta, ...techCMeta]
