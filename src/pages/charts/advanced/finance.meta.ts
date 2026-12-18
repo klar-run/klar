@@ -1,4 +1,5 @@
 import type { ChartMeta } from '../meta'
+import { financeCMeta } from './finance-c.meta'
 import { financeBMeta } from './finance-b.meta'
 
 /* Metadata only: what the navigation, search and overview need. The specimens
@@ -101,4 +102,4 @@ const financeMetaA: ChartMeta[] = [
 ]
 
 /** The original set first, then the later sets (their own .meta.ts files). */
-export const financeMeta: ChartMeta[] = [...financeMetaA, ...financeBMeta]
+export const financeMeta: ChartMeta[] = [...financeMetaA, ...financeBMeta, ...financeCMeta]

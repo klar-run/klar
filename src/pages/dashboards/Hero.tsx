@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import { ArrowDown } from 'lucide-react'
 import { dashboards } from '@/dashboards/registry'
-import { INK, SiteHeader, shot, useOnScreen } from '@/pages/landing/shared'
+import { INK, shot, useOnScreen } from '@/pages/landing/shared'
 
 /* Five columns of dashboards on a tilted plane, drifting at different speeds. */
 const columns = [0, 1, 2, 3, 4].map((c) =>
@@ -12,7 +12,7 @@ const speeds = [74, 92, 66, 84, 98]
 export function DashboardsHero() {
   const [section, onScreen] = useOnScreen<HTMLElement>()
   return (
-    <section ref={section} className="relative isolate h-[100svh] min-h-[760px] overflow-hidden text-white" style={{ background: INK }}>
+    <section ref={section} data-nav-tone="dark" className="relative isolate h-[100svh] min-h-[760px] overflow-hidden text-white" style={{ background: INK }}>
       <div aria-hidden className="absolute inset-0 -z-10 [perspective:2200px]">
         <div
           className="absolute top-1/2 left-1/2 flex gap-7"
@@ -45,8 +45,6 @@ export function DashboardsHero() {
           }}
         />
       </div>
-
-      <SiteHeader current="dashboards" cta={{ label: `Open ${dashboards[0].product}`, to: `/d/${dashboards[0].slug}` }} />
 
       <div className="absolute inset-x-0 bottom-0">
         <div className="mx-auto max-w-[1320px] px-6 pb-10">

@@ -1,4 +1,5 @@
 import type { ChartMeta } from '../meta'
+import { biFMeta } from './bi-f.meta'
 import { biBMeta } from './bi-b.meta'
 import { biCMeta } from './bi-c.meta'
 import { biDMeta } from './bi-d.meta'
@@ -104,4 +105,4 @@ const biMetaA: ChartMeta[] = [
 ]
 
 /** The original set first, then the later sets (their own .meta.ts files). */
-export const biMeta: ChartMeta[] = [...biMetaA, ...biBMeta, ...biCMeta, ...biDMeta, ...biEMeta]
+export const biMeta: ChartMeta[] = [...biMetaA, ...biBMeta, ...biCMeta, ...biDMeta, ...biEMeta, ...biFMeta]

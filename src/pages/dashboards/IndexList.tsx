@@ -66,7 +66,7 @@ export function IndexList() {
         </ol>
 
         <div className="hidden lg:block">
-          <div className="sticky top-8">
+          <div className="sticky top-24">
             <div
               className="relative rounded-[24px] p-2.5 transition-[background] duration-500"
               style={{ background: `color-mix(in oklab, ${d.accent} 16%, #e4e4e7)` }}

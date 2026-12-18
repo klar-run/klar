@@ -1,4 +1,5 @@
 import type { ChartMeta } from '../meta'
+import { techDMeta } from './tech-d.meta'
 import { techBMeta } from './tech-b.meta'
 import { techCMeta } from './tech-c.meta'
 
@@ -102,4 +103,4 @@ const techMetaA: ChartMeta[] = [
 ]
 
 /** The original set first, then the later sets (their own .meta.ts files). */
-export const techMeta: ChartMeta[] = [...techMetaA, ...techBMeta, ...techCMeta]
+export const techMeta: ChartMeta[] = [...techMetaA, ...techBMeta, ...techCMeta, ...techDMeta]

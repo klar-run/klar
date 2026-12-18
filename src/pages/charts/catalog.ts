@@ -39,6 +39,16 @@ import { basicCMeta } from './advanced/basic-c.meta'
 import { techBMeta } from './advanced/tech-b.meta'
 import { techCMeta } from './advanced/tech-c.meta'
 import { financeBMeta } from './advanced/finance-b.meta'
+import { basicDRenders, basicDTables } from './advanced/basic-d'
+import { basicDMeta } from './advanced/basic-d.meta'
+import { biFRenders, biFTables } from './advanced/bi-f'
+import { biFMeta } from './advanced/bi-f.meta'
+import { scienceFRenders, scienceFTables } from './advanced/science-f'
+import { scienceFMeta } from './advanced/science-f.meta'
+import { financeCRenders, financeCTables } from './advanced/finance-c'
+import { financeCMeta } from './advanced/finance-c.meta'
+import { techDRenders, techDTables } from './advanced/tech-d'
+import { techDMeta } from './advanced/tech-d.meta'
 import { renders as kit, tables as kitTables } from './specimens/kit'
 import { renders as orbit } from './specimens/orbit'
 import { renders as lumen } from './specimens/lumen'
@@ -74,6 +84,11 @@ const later: [ChartMeta[], Record<string, () => ReactNode>, Record<string, Chart
   [techBMeta, techBRenders, techBTables],
   [techCMeta, techCRenders, techCTables],
   [financeBMeta, financeBRenders, financeBTables],
+  [basicDMeta, basicDRenders, basicDTables],
+  [biFMeta, biFRenders, biFTables],
+  [scienceFMeta, scienceFRenders, scienceFTables],
+  [financeCMeta, financeCRenders, financeCTables],
+  [techDMeta, techDRenders, techDTables],
 ]
 const laterCharts = (source: string): ChartEntry[] =>
   later.flatMap(([meta, renders, tables]) => meta.filter((m) => m.source === source).map((m) => ({ ...m, render: renders[m.id], table: tables[m.id] })))

@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { ArrowUpRight, Check, Copy, FileCode2, Folder, LayoutDashboard, Sparkles, Wrench } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { hasPlate, plate, to, useCatalog } from './data'
-import { INK, SectionHead } from './shared'
+import { INK } from './shared'
+import { GlassHead, Wash } from './glass'
 
 type Source = 'npm' | 'local'
 
@@ -116,11 +117,12 @@ export const tools: [string, string][] = chartTools.map(([n, d]) => [n, d])
 export function UseWithAI() {
   const { counts } = useCatalog()
   return (
-    <section id="use" className="mx-auto max-w-[1320px] scroll-mt-6 px-6 pt-28 sm:pt-36">
-      <SectionHead eyebrow="Use with AI · MCP server and agent skill" title="Ask for a chart. It lands in your code.">
+    <section id="use" className="relative mx-auto max-w-[1320px] scroll-mt-20 px-6 pt-28 sm:pt-36">
+      <Wash className="top-0 left-[30%] h-[620px] w-[900px]" />
+      <GlassHead title="Ask for a chart. It lands in your code.">
         Connect Klar to your coding assistant once. Then ask in plain words: it searches the {counts.charts} charts,
         looks at a preview, and installs just the one you chose, with only the kit parts it needs.
-      </SectionHead>
+      </GlassHead>
 
       <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
         <ol className="flex flex-col gap-14">
@@ -138,17 +140,17 @@ export function UseWithAI() {
         </ol>
 
         <div className="lg:pt-1">
-          <div className="sticky top-8">
+          <div className="sticky top-24">
             <ChartSession />
           </div>
         </div>
       </div>
 
       <div className="mt-20">
-        <h3 className="font-display text-[26px] font-semibold tracking-[-0.03em]">What the server can do</h3>
-        <div className="mt-6 grid gap-px overflow-hidden rounded-[20px] bg-black/[.07] ring-1 ring-black/[.07] sm:grid-cols-2 lg:grid-cols-3">
+        <h3 className="font-display text-[26px] font-medium tracking-[-0.03em]">What the server can do</h3>
+        <div className="mt-6 grid gap-px overflow-hidden rounded-[24px] bg-[#121316]/[.06] shadow-[0_30px_70px_-45px_rgba(40,40,110,.4)] ring-1 ring-[#121316]/[.06] sm:grid-cols-2 lg:grid-cols-3">
           {chartTools.map(([name, desc, dash]) => (
-            <div key={name} className="bg-[#f7f7f8] p-6">
+            <div key={name} className="bg-white/80 p-6 backdrop-blur">
               <div className="flex items-center gap-2 font-mono text-[13.5px] font-medium text-[#121316]">
                 {dash ? <LayoutDashboard size={14} className="text-black/35" /> : <Wrench size={14} className="text-black/35" />}
                 {name}
@@ -156,7 +158,7 @@ export function UseWithAI() {
               <p className="mt-2 text-[14px] leading-relaxed text-black/55">{desc}</p>
             </div>
           ))}
-          <div className="bg-[#ececee] p-6">
+          <div className="bg-[#eeeefa]/90 p-6">
             <div className="flex items-center gap-2 font-mono text-[13.5px] font-medium text-[#121316]">
               <Sparkles size={14} className="text-black/35" />
               Prompts
@@ -171,7 +173,7 @@ export function UseWithAI() {
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Link
             to={to.guide}
-            className="inline-flex h-12 items-center gap-2 rounded-xl bg-[#121316] px-5 text-[15px] font-semibold text-white transition-transform hover:-translate-y-px"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#121316] pr-4 pl-6 text-[15px] font-medium text-white shadow-[0_12px_30px_-12px_rgba(18,19,22,.6)] transition-transform hover:-translate-y-px"
           >
             Read the full setup guide
             <ArrowUpRight size={16} />

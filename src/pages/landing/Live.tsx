@@ -4,7 +4,8 @@ import { dashboards } from '@/dashboards/registry'
 import { cn } from '@/lib/cn'
 import { Boundary } from './live/Boundary'
 import { locales } from './live/locales'
-import { SectionHead, useNear } from './shared'
+import { useNear } from './shared'
+import { GlassHead, Wash, glassCard } from './glass'
 
 /* The charts load in their own chunk, only when the section comes near. */
 const Board = lazy(() => import('./live/Board'))
@@ -29,13 +30,14 @@ export function Live() {
   }, [])
 
   return (
-    <section id="live" className="mx-auto max-w-[1320px] scroll-mt-6 px-6 pt-28 sm:pt-36">
-      <SectionHead eyebrow="Live, not pictures" title="Both themes. Your accent. Any locale.">
+    <section id="live" className="relative mx-auto max-w-[1320px] scroll-mt-20 px-6 pt-28 sm:pt-36">
+      <Wash className="top-40 -right-48 h-[600px] w-[760px]" />
+      <GlassHead title="Both themes. Your accent. Any locale.">
         Drag the divider: each side is the same set of components, running, one per theme. Pick an accent from the
         spectrum or switch the locale and they redraw: currency, dates and grouping included.
-      </SectionHead>
+      </GlassHead>
 
-      <div className="mt-12 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between" data-reveal>
+      <div className={cn('mt-12 flex flex-col gap-5 rounded-[22px] px-5 py-4 lg:flex-row lg:items-center lg:justify-between', glassCard)} data-reveal>
         <fieldset className="flex flex-wrap items-center gap-3">
           <legend className="sr-only">Accent</legend>
           <span className="w-16 font-mono text-[12.5px] text-black/45 lg:w-auto">Accent</span>
@@ -52,7 +54,7 @@ export function Live() {
                   className="grid size-8 place-items-center rounded-full transition-transform duration-200 hover:scale-110"
                 >
                   <span
-                    className={cn('size-5 rounded-full transition-shadow duration-300', on && 'shadow-[0_0_0_2px_#f1f1f2,0_0_0_4px_var(--ring)]')}
+                    className={cn('size-5 rounded-full transition-shadow duration-300', on && 'shadow-[0_0_0_2px_#fff,0_0_0_4px_var(--ring)]')}
                     style={{ background: a.color, ['--ring' as string]: a.color }}
                   />
                 </button>
@@ -62,7 +64,7 @@ export function Live() {
         </fieldset>
         <div className="flex items-center gap-3" role="radiogroup" aria-label="Locale">
           <span className="w-16 font-mono text-[12.5px] text-black/45 lg:w-auto">Locale</span>
-          <div className="flex flex-wrap gap-1 rounded-full bg-black/[.05] p-1">
+          <div className="flex flex-wrap gap-1 rounded-full bg-[#121316]/[.05] p-1">
             {locales.map((l) => {
               const on = l.id === locale.id
               return (
@@ -90,7 +92,7 @@ export function Live() {
           frame.current = el
           nearRef.current = el
         }}
-        className="relative mt-6 min-h-[890px] overflow-hidden rounded-[24px] bg-[#111113] sm:min-h-[686px] lg:min-h-[503px] shadow-[0_40px_90px_-40px_rgba(20,20,30,.5)] ring-1 ring-black/10"
+        className="relative mt-7 min-h-[890px] overflow-hidden rounded-[26px] bg-[#111113] p-0 shadow-[0_50px_110px_-50px_rgba(40,40,120,.55)] ring-1 ring-[#121316]/10 outline outline-8 outline-white/60 sm:min-h-[686px] lg:min-h-[503px]"
       >
         {near ? (
           <Boundary fallback={<Skeleton message="The live charts could not load here. The atlas has every one of them." />}>

@@ -31,24 +31,24 @@ const loaders: Record<Source, () => Promise<Loaded>> = {
   synapse: () => spec(import('./specimens/synapse')),
   basic: loadBasic,
   finance: () =>
-    Promise.all([import('./advanced/finance'), import('./advanced/finance-b')]).then(([a, b]) => ({
-      renders: { ...a.financeRenders, ...b.financeBRenders },
-      tables: { ...a.financeTables, ...b.financeBTables },
+    Promise.all([import('./advanced/finance'), import('./advanced/finance-b'), import('./advanced/finance-c')]).then(([a, b, c]) => ({
+      renders: { ...a.financeRenders, ...b.financeBRenders, ...c.financeCRenders },
+      tables: { ...a.financeTables, ...b.financeBTables, ...c.financeCTables },
     })),
   science: () =>
-    Promise.all([import('./advanced/science'), import('./advanced/science-b'), import('./advanced/science-c'), import('./advanced/science-d'), import('./advanced/science-e')]).then(([a, b, c, d, e]) => ({
-      renders: { ...a.scienceRenders, ...b.scienceBRenders, ...c.scienceCRenders, ...d.scienceDRenders, ...e.scienceERenders },
-      tables: { ...a.scienceTables, ...b.scienceBTables, ...c.scienceCTables, ...d.scienceDTables, ...e.scienceETables },
+    Promise.all([import('./advanced/science'), import('./advanced/science-b'), import('./advanced/science-c'), import('./advanced/science-d'), import('./advanced/science-e'), import('./advanced/science-f')]).then(([a, b, c, d, e, f]) => ({
+      renders: { ...a.scienceRenders, ...b.scienceBRenders, ...c.scienceCRenders, ...d.scienceDRenders, ...e.scienceERenders, ...f.scienceFRenders },
+      tables: { ...a.scienceTables, ...b.scienceBTables, ...c.scienceCTables, ...d.scienceDTables, ...e.scienceETables, ...f.scienceFTables },
     })),
   bi: () =>
-    Promise.all([import('./advanced/bi'), import('./advanced/bi-b'), import('./advanced/bi-c'), import('./advanced/bi-d'), import('./advanced/bi-e')]).then(([a, b, c, d, e]) => ({
-      renders: { ...a.biRenders, ...b.biBRenders, ...c.biCRenders, ...d.biDRenders, ...e.biERenders },
-      tables: { ...a.biTables, ...b.biBTables, ...c.biCTables, ...d.biDTables, ...e.biETables },
+    Promise.all([import('./advanced/bi'), import('./advanced/bi-b'), import('./advanced/bi-c'), import('./advanced/bi-d'), import('./advanced/bi-e'), import('./advanced/bi-f')]).then(([a, b, c, d, e, f]) => ({
+      renders: { ...a.biRenders, ...b.biBRenders, ...c.biCRenders, ...d.biDRenders, ...e.biERenders, ...f.biFRenders },
+      tables: { ...a.biTables, ...b.biBTables, ...c.biCTables, ...d.biDTables, ...e.biETables, ...f.biFTables },
     })),
   tech: () =>
-    Promise.all([import('./advanced/tech'), import('./advanced/tech-b'), import('./advanced/tech-c')]).then(([a, b, c]) => ({
-      renders: { ...a.techRenders, ...b.techBRenders, ...c.techCRenders },
-      tables: { ...a.techTables, ...b.techBTables, ...c.techCTables },
+    Promise.all([import('./advanced/tech'), import('./advanced/tech-b'), import('./advanced/tech-c'), import('./advanced/tech-d')]).then(([a, b, c, d]) => ({
+      renders: { ...a.techRenders, ...b.techBRenders, ...c.techCRenders, ...d.techDRenders },
+      tables: { ...a.techTables, ...b.techBTables, ...c.techCTables, ...d.techDTables },
     })),
 }
 

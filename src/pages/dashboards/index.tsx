@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { dashboards } from '@/dashboards/registry'
 import { SiteFooter } from '@/pages/landing/Footer'
 import { INK, PAPER, useReveal } from '@/pages/landing/shared'
+import { SiteNav } from '@/components/site/SiteNav'
 import { Compare } from './Compare'
 import { Grid } from './Grid'
 import { DashboardsHero } from './Hero'
@@ -19,6 +20,7 @@ export default function DashboardsPage() {
 
   return (
     <div ref={root} className="min-h-screen text-[#121316] selection:bg-[#121316] selection:text-white" style={{ background: PAPER }}>
+      <SiteNav current="dashboards" />
       <DashboardsHero />
       <IndexList />
       <Compare />
@@ -31,7 +33,7 @@ export default function DashboardsPage() {
 function Closing() {
   const first = dashboards[0]
   return (
-    <footer className="mt-28 text-white sm:mt-36" style={{ background: INK }}>
+    <footer data-nav-tone="dark" className="mt-28 text-white sm:mt-36" style={{ background: INK }}>
       <div className="mx-auto max-w-[1320px] px-6 pt-24 pb-24">
         <Link to={`/d/${first.slug}`} className="group inline-flex items-end gap-4">
           <span className="font-display text-[56px] leading-[0.92] font-semibold tracking-[-0.05em] sm:text-[96px] lg:text-[128px]">

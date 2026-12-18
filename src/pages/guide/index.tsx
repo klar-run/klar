@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { ArrowLeft } from 'lucide-react'
 import { dashboards } from '@/dashboards/registry'
 import { brand } from '@/brand'
-import { INK, PAPER, SiteHeader } from '../landing/shared'
+import { INK, PAPER } from '../landing/shared'
+import { NAV_H, SiteNav } from '@/components/site/SiteNav'
 import { Code, ConnectPanel, CopyButton, ProjectResult, PromptList, Session } from '../landing/UseWithAI'
 import { Callout, Faq, P, Section, Toc } from './parts'
 
@@ -30,9 +31,9 @@ export default function Guide() {
 
   return (
     <div className="min-h-screen text-[#121316]" style={{ background: PAPER }}>
+      <SiteNav current="ai" />
       {/* Header */}
-      <header className="text-white" style={{ background: INK }}>
-        <SiteHeader current="ai" />
+      <header data-nav-tone="dark" className="text-white" style={{ background: INK, paddingTop: NAV_H }}>
 
         <div className="mx-auto max-w-[1320px] px-6 pt-16 pb-20 sm:pt-24">
           <Link to="/#use" className="inline-flex items-center gap-1.5 text-[13.5px] text-white/45 hover:text-white">

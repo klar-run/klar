@@ -8,7 +8,7 @@ import { CopyButton } from '../landing/UseWithAI'
 
 export function Section({ id, title, kicker, children }: { id: string; title: string; kicker?: string; children: ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-8">
+    <section id={id} className="scroll-mt-24">
       {kicker && <div className="mb-2 font-mono text-[12px] tracking-wide text-black/40 uppercase">{kicker}</div>}
       <h2 className="font-display text-[34px] leading-tight font-semibold tracking-[-0.04em] sm:text-[40px]">{title}</h2>
       <div className="mt-4">{children}</div>
@@ -18,7 +18,7 @@ export function Section({ id, title, kicker, children }: { id: string; title: st
 
 export function H3({ children, id }: { children: ReactNode; id?: string }) {
   return (
-    <h3 id={id} className="mt-10 scroll-mt-8 font-display text-[22px] leading-tight font-semibold tracking-[-0.03em]">
+    <h3 id={id} className="mt-10 scroll-mt-24 font-display text-[22px] leading-tight font-semibold tracking-[-0.03em]">
       {children}
     </h3>
   )
@@ -134,7 +134,7 @@ export function Table({ rows, head, cols = 'sm:grid-cols-[200px_1fr]' }: { rows:
 export function Toc({ sections }: { sections: readonly (readonly [string, string])[] }) {
   const active = useActiveSection(sections)
   return (
-    <nav aria-label="On this page" className="sticky top-8">
+    <nav aria-label="On this page" className="sticky top-24">
       <div className="mb-3 text-[13px] font-medium text-black/40">On this page</div>
       <ul className="flex flex-col border-l border-black/10">
         {sections.map(([id, label]) => (

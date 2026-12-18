@@ -216,7 +216,7 @@ export function PageHead({ kicker, title, dot, n, blurb, children }: { kicker: R
 
 function Chapter({ id, title, note, n, children }: { id: string; title: string; note?: string; n: number; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-24">
+    <section id={id} aria-labelledby={`${id}-h`} className="scroll-mt-36">
       <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-t border-(--a-line-2) pt-5">
         <h2 id={`${id}-h`} className="font-display text-[28px] leading-none font-semibold tracking-[-0.04em] sm:text-[34px]">
           {title}

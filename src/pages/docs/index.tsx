@@ -7,7 +7,8 @@ import { dashboards } from '@/dashboards/registry'
 import { cn } from '@/lib/cn'
 import { ThemeScope } from '@/components/ThemeScope'
 import { LineChart } from '@/components/charts/basic/LineChart'
-import { INK, PAPER, SiteHeader } from '../landing/shared'
+import { INK, PAPER } from '../landing/shared'
+import { NAV_H, SiteNav } from '@/components/site/SiteNav'
 import { Code, CopyButton } from '../landing/UseWithAI'
 import { Callout, CodeBlock, Faq, H3, P, Section, Table, Toc } from '../guide/parts'
 
@@ -35,8 +36,8 @@ export default function Docs() {
 
   return (
     <div className="min-h-screen text-[#121316]" style={{ background: PAPER }}>
-      <header className="text-white" style={{ background: INK }}>
-        <SiteHeader current="docs" />
+      <SiteNav current="docs" />
+      <header data-nav-tone="dark" className="text-white" style={{ background: INK, paddingTop: NAV_H }}>
         <div className="mx-auto max-w-[1320px] px-6 pt-16 pb-20 sm:pt-24">
           <div className="font-mono text-[12.5px] text-white/40">Docs · v{brand.version} · {brand.license}</div>
           <h1 className="mt-5 max-w-[960px] font-display text-[48px] leading-[0.95] font-semibold tracking-[-0.05em] text-balance sm:text-[80px]">

@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import { groups, hasPlate, ratio, to, useCatalog } from './data'
 import { PlateCrop } from './plates'
-import { INK, SectionHead } from './shared'
+import { AURORA, GlassHead, NIGHT } from './glass'
 
 type T = 'light' | 'dark'
 
@@ -36,12 +36,16 @@ export function CloseUps() {
     .filter((c) => c.meta && hasPlate(c.id))
 
   return (
-    <section id="close-ups" className="mt-28 py-28 text-white sm:mt-36 sm:py-36" style={{ background: INK }}>
+    <section id="close-ups" data-nav-tone="dark" className="relative isolate mt-28 overflow-hidden py-28 text-white sm:mt-36 sm:py-36" style={{ background: NIGHT }}>
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-56 left-[30%] h-[480px] w-[980px] rounded-full opacity-30 blur-[130px]" style={{ background: AURORA }} />
+        <div className="absolute inset-0 opacity-[.35] [background-image:radial-gradient(rgba(255,255,255,.18)_1px,transparent_1px)] [background-size:26px_26px] [mask-image:linear-gradient(180deg,black,transparent_45%)]" />
+      </div>
       <div className="mx-auto max-w-[1320px] px-6">
-        <SectionHead dark eyebrow="Close-ups, at 2×" title="Look closer. It holds up.">
+        <GlassHead dark title="Look closer. It holds up.">
           No chart library underneath. Each one is hand-built SVG that measures its container and draws in real
           pixels: labels that dodge each other, hairlines that land on the pixel grid, both themes tuned by eye.
-        </SectionHead>
+        </GlassHead>
         <div className="mt-12 flex items-center justify-end gap-2">
           <RailButton label="Previous" onClick={() => scroll(-1)}>
             <ArrowLeft size={18} />
@@ -63,12 +67,12 @@ export function CloseUps() {
           return (
             <article key={c.id} className="shrink-0 snap-start [--h:250px] sm:[--h:420px]" style={{ width: `min(86vw, calc(var(--h) * ${ar}))` }}>
               <Link to={to.chart(c.id)} className="group block">
-                <div className="overflow-hidden rounded-[18px] ring-1 ring-white/10 transition-transform duration-500 group-hover:-translate-y-1">
+                <div className="overflow-hidden rounded-[20px] shadow-[0_40px_90px_-40px_rgba(0,0,0,.9)] ring-1 ring-white/12 transition-transform duration-500 group-hover:-translate-y-1">
                   <PlateCrop id={c.id} theme={c.theme} rect={c.rect} className="w-full" />
                 </div>
                 <div className="mt-5 flex items-start justify-between gap-6">
                   <div>
-                    <h3 className="font-display text-[22px] font-semibold tracking-[-0.03em]">{c.meta!.name}</h3>
+                    <h3 className="font-display text-[22px] font-medium tracking-[-0.03em]">{c.meta!.name}</h3>
                     <p className="mt-1 max-w-[440px] text-[14.5px] leading-relaxed text-white/50">{c.note}</p>
                   </div>
                   <span className="mt-1.5 inline-flex shrink-0 items-center gap-2 text-[13px] text-white/60">
@@ -85,14 +89,14 @@ export function CloseUps() {
       <div className="mx-auto max-w-[1320px] px-6">
         <Link to={to.atlas} className="group mt-16 flex flex-col gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <span>
-            <span className="block font-display text-[28px] leading-tight font-semibold tracking-[-0.035em] sm:text-[34px]">
+            <span className="block font-display text-[28px] leading-tight font-medium tracking-[-0.035em] sm:text-[34px]">
               All {counts.charts}, live, in one place
             </span>
             <span className="mt-1.5 block text-[15px] text-white/50">
               The atlas draws every chart from its real component. Hover them, flip them to dark, filter by what they answer.
             </span>
           </span>
-          <span className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-xl bg-white px-5 text-[15px] font-semibold text-[#121316] transition-transform group-hover:-translate-y-px sm:self-auto">
+          <span className="inline-flex h-12 shrink-0 items-center gap-2 self-start rounded-full bg-white pr-4 pl-6 text-[15px] font-medium text-[#121316] transition-transform group-hover:-translate-y-px sm:self-auto">
             Open the chart atlas
             <ArrowUpRight size={16} />
           </span>
@@ -108,7 +112,7 @@ function RailButton({ children, label, onClick }: { children: ReactNode; label: 
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="grid size-11 place-items-center rounded-full text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white/10 hover:text-white"
+      className="grid size-11 place-items-center rounded-full text-white/80 bg-white/[.04] ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/10 hover:text-white"
     >
       {children}
     </button>

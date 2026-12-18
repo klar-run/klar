@@ -13,20 +13,20 @@ export function Teaser() {
     <section className="mx-auto max-w-[1320px] px-6 pt-28 sm:pt-36">
       <Link
         to={to.dashboards}
-        className="group grid items-center gap-10 overflow-hidden rounded-[28px] bg-[#e7e7ea] p-7 ring-1 ring-black/[.06] sm:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-14"
+        className="group relative isolate grid items-center gap-10 overflow-hidden rounded-[32px] p-7 shadow-[0_40px_100px_-50px_rgba(40,40,120,.45)] ring-1 ring-white sm:p-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:p-14"
+        style={{ background: 'linear-gradient(160deg, rgba(255,255,255,.85), rgba(255,255,255,.25) 60%), radial-gradient(90% 120% at 100% 100%, rgba(25,198,220,.28), transparent 60%), radial-gradient(80% 100% at 70% 0%, rgba(143,107,255,.30), transparent 60%), #eef0fa' }}
         data-reveal
       >
         <div>
-          <p className="font-mono text-[12.5px] text-black/45">Examples</p>
-          <h2 className="mt-4 font-display text-[40px] leading-[0.98] font-semibold tracking-[-0.045em] text-[#121316] sm:text-[52px]">
+          <h2 className="font-display text-[40px] leading-[1.02] font-semibold tracking-[-0.035em] text-[#121316] sm:text-[52px]">
             {counts.dashboards} dashboards, built from these charts
           </h2>
           <p className="mt-5 max-w-[440px] text-[16px] leading-[1.6] text-black/55">
             Whole screens for fictional companies, from a surgical clinic to a freight forwarder. Open one to see the
             charts at work, or install it whole.
           </p>
-          <span className="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-[#121316]">
-            <span className="border-b border-black/20 pb-0.5 transition-colors group-hover:border-black">See the dashboards</span>
+          <span className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#121316] pr-4 pl-6 text-[15px] font-medium text-white shadow-[0_12px_30px_-12px_rgba(18,19,22,.6)] transition-transform group-hover:-translate-y-px">
+            See the dashboards
             <ArrowUpRight size={16} className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
@@ -39,7 +39,7 @@ export function Teaser() {
               alt=""
               loading="lazy"
               decoding="async"
-              className="absolute w-[74%] rounded-[14px] bg-[#d9d9dd] shadow-[0_30px_60px_-28px_rgba(20,20,30,.55)] ring-1 ring-black/10 transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
+              className="absolute w-[74%] rounded-[16px] bg-[#d9d9dd] shadow-[0_30px_60px_-28px_rgba(30,30,90,.55)] ring-4 ring-white/70 transition-transform duration-700 ease-[cubic-bezier(.2,.7,.2,1)]"
               style={{
                 aspectRatio: '16 / 10',
                 left: `${i * 13}%`,
