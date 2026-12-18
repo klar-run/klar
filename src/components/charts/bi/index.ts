@@ -18,3 +18,7 @@ export { Pictogram, pictogramToRows, pictogramUnits, largestRemainder, pictogram
 export { Choropleth, choroplethToRows, choroplethScale, quantileBreaks, quantizeBreaks, binIndex, type ChoroplethDatum, type ChoroplethScaleMode, type ChoroplethScale, type ChoroplethBin } from './Choropleth'
 export { SymbolMap, symbolMapToRows, sizeLegendValues, symbolRadius, type SymbolDatum, type SymbolCategory } from './SymbolMap'
 export { topologyFeatures, regionsFromFeatures, equalEarth, albers, albersUsa, regionResolver, polygonsCentroid, type GeoRegion, type GeoFeature, type GeoFeatureCollection, type Topology, type GeoProjection } from './geo/geo'
+export { CyclePlot, cyclePlotToRows, cycleModel, seasonalIndex, weekOf, type CycleDatum, type CycleKind, type CyclePoint, type CyclePanel, type CycleOptions, type CycleModel } from './CyclePlot'
+export { SpiralPlot, spiralPlotToRows, spiralDays, spiralPoint, spiralHit, dayNormals, daysInYear, dayOfYear, type SpiralDatum, type SpiralDay, type SpiralGeometry, type SpiralEncoding, type SpiralScale } from './SpiralPlot'
+export { VoronoiTreemap, voronoiTreemapToRows, voronoiTreemap, type VoronoiDatum, type VoronoiNode, type VoronoiShape } from './VoronoiTreemap'
+export { voronoiMap, powerCells, clipHalfPlane, polygonArea, polygonCentroid, shapePolygon, insetPolygon, type VoronoiMapResult, type Pt as VoronoiPoint } from './voronoi-geom'

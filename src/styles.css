@@ -1,11 +1,11 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/geist';
 @import './klar.css';
 
 /* App-only styles (the Klar site itself). The dashboard kit lives in klar.css. */
 @theme {
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Schibsted Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-display: 'Geist Variable', 'Inter Variable', ui-sans-serif, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
 }
 

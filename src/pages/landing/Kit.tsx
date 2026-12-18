@@ -5,7 +5,8 @@ import { ThemeScope } from '@/components/ThemeScope'
 import { cn } from '@/lib/cn'
 import { groups, to, type GroupId } from './data'
 import { Boundary } from './live/Boundary'
-import { INK, SectionHead, useNear } from './shared'
+import { useNear } from './shared'
+import { GlassHead, NIGHT } from './glass'
 
 interface Example {
   id: string
@@ -116,11 +117,11 @@ export function Kit() {
   const g = groups.find((x) => x.id === ex.group)!
 
   return (
-    <section id="kit" className="mx-auto max-w-[1320px] scroll-mt-6 px-6 pt-28 sm:pt-36">
-      <SectionHead eyebrow="Plain props, real data" title="The code is the whole story">
+    <section id="kit" className="mx-auto max-w-[1320px] scroll-mt-20 px-6 pt-28 sm:pt-36">
+      <GlassHead title="The code is the whole story">
         Each chart is one component with typed props and no runtime beyond React. Pick one to see what you write
         beside what it draws, then open it in the atlas for every option.
-      </SectionHead>
+      </GlassHead>
 
       <div className="mt-12 flex flex-wrap gap-2" role="tablist" aria-label="Chart">
         {examples.map((e) => {
@@ -133,7 +134,7 @@ export function Kit() {
               onClick={() => setId(e.id)}
               className={cn(
                 'inline-flex h-10 items-center gap-2 rounded-full px-4 font-mono text-[13px] transition-colors',
-                e.id === id ? 'bg-[#121316] text-white' : 'bg-black/[.05] text-black/55 hover:bg-black/[.08] hover:text-black',
+                e.id === id ? 'bg-[#121316] text-white shadow-[0_10px_24px_-12px_rgba(18,19,22,.7)]' : 'bg-white/70 text-[#121316]/60 ring-1 ring-[#121316]/[.07] backdrop-blur hover:bg-white hover:text-[#121316]',
               )}
             >
               <span className="size-2 rounded-full" style={{ background: acc }} />
@@ -143,8 +144,9 @@ export function Kit() {
         })}
       </div>
 
-      <div ref={ref} className="mt-6 grid overflow-hidden rounded-[22px] ring-1 ring-black/10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)]">
-        <div className="flex flex-col" style={{ background: INK }}>
+      <div ref={ref} className="mt-6 grid overflow-hidden rounded-[26px] shadow-[0_50px_110px_-50px_rgba(40,40,120,.5)] ring-1 ring-[#121316]/10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.25fr)]">
+        <div className="relative isolate flex flex-col overflow-hidden" style={{ background: NIGHT }}>
+          <div aria-hidden className="pointer-events-none absolute -top-24 -left-24 -z-10 size-[340px] rounded-full opacity-25 blur-[90px]" style={{ background: g.accent }} />
           <pre className="scroll-thin flex flex-1 items-center overflow-x-auto p-7 font-mono text-[13px] leading-[1.75] text-white/80 sm:p-9">
             <code>{highlight(ex.code)}</code>
           </pre>

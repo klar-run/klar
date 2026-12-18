@@ -15,42 +15,10 @@ export const shot = (d: DashboardMeta, theme = d.theme, size: '' | '-sm' | '-2x'
 /** The twelve accents as one gradient: the brand's spectrum. */
 export const spectrum = (dir = '90deg') => `linear-gradient(${dir}, ${dashboards.map((d) => d.accent).join(', ')})`
 
-/**
- * The Klar mark: twelve tiles, one per product, in each product's accent.
- * It doubles as the brand's "spectrum".
- */
-export function KlarMark({ size = 26, mono }: { size?: number; mono?: string }) {
-  const cell = size / 4
-  return (
-    <svg width={size} height={(size / 4) * 3} viewBox={`0 0 ${size} ${(size / 4) * 3}`} aria-hidden>
-      {dashboards.map((d, i) => (
-        <rect
-          key={d.slug}
-          x={(i % 4) * cell + 0.75}
-          y={Math.floor(i / 4) * cell + 0.75}
-          width={cell - 1.5}
-          height={cell - 1.5}
-          rx={cell * 0.28}
-          fill={mono ?? d.accent}
-        />
-      ))}
-    </svg>
-  )
-}
-
-export function Wordmark({ dark, className }: { dark?: boolean; className?: string }) {
-  return (
-    <span className={cn('flex items-center gap-2.5', className)}>
-      <KlarMark />
-      <span className={cn('font-display text-[19px] font-semibold tracking-[-0.03em]', dark ? 'text-white' : 'text-[#121316]')}>
-        Klar
-      </span>
-    </span>
-  )
-}
+export { KlarMark, Wordmark } from './mark'
 
 /* ------------------------------------------------------------------ */
-/*  Site header: the same three destinations on every page            */
+/*  Site sections: the four destinations of the site nav              */
 /* ------------------------------------------------------------------ */
 
 export type Section = 'charts' | 'dashboards' | 'docs' | 'ai'
@@ -62,75 +30,12 @@ export const siteNav: { id: Section; label: string; to: string }[] = [
   { id: 'ai', label: 'Use with AI', to: '/mcp' },
 ]
 
-export function SiteHeader({
-  current,
-  dark = true,
-  cta,
-  className,
-}: {
-  current?: Section
-  dark?: boolean
-  cta?: { label: string; to: string }
-  className?: string
-}) {
-  return (
-    <header className={cn('relative z-10 mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-4 px-6', className)}>
-      <Link to="/" aria-label="Klar home" className="shrink-0 rounded-lg">
-        <Wordmark dark={dark} />
-      </Link>
-      <MobileMenu current={current} cta={cta} className="md:hidden" />
-      <nav aria-label="Site" className="hidden items-center gap-1 text-[14px] md:flex">
-        {siteNav.map((item) =>
-          item.id === current ? (
-            <span
-              key={item.id}
-              aria-current="page"
-              className={cn(
-                'inline-flex h-9 items-center gap-2 rounded-[10px] px-3.5 font-medium',
-                dark ? 'bg-white/10 text-white ring-1 ring-white/15' : 'bg-black/[.06] text-[#121316] ring-1 ring-black/10',
-              )}
-            >
-              <span className="size-1.5 rounded-full" style={{ background: spectrum() }} />
-              {item.label}
-            </span>
-          ) : (
-            <Link
-              key={item.id}
-              to={item.to}
-              className={cn(
-                'rounded-lg px-3 py-2 transition-colors',
-                dark ? 'text-white/60 hover:text-white' : 'text-black/55 hover:text-black',
-              )}
-            >
-              {item.label}
-            </Link>
-          ),
-        )}
-        <span className={cn('mx-1 h-5 w-px', dark ? 'bg-white/15' : 'bg-black/10')} />
-        <SourceLinks dark={dark} />
-        {cta && (
-          <Link
-            to={cta.to}
-            className={cn(
-              'ml-3 hidden h-9 items-center gap-1.5 rounded-[10px] px-3.5 text-[13.5px] font-medium backdrop-blur transition-colors lg:inline-flex',
-              dark ? 'bg-white text-[#121316] hover:bg-white/90' : 'bg-[#121316] text-white hover:bg-black',
-            )}
-          >
-            {cta.label}
-            <ArrowUpRight size={14} />
-          </Link>
-        )}
-      </nav>
-    </header>
-  )
-}
-
 /**
  * The site nav on phones: a menu button that opens a panel under the header with
  * every section, GitHub and npm, and the page's call to action. The parent header
  * must be `relative`. Closes on Escape, outside click and navigation.
  */
-export function MobileMenu({ current, cta, className }: { current?: Section; cta?: { label: string; to: string }; className?: string }) {
+export function MobileMenu({ current, cta, light, className }: { current?: Section; cta?: { label: string; to: string }; light?: boolean; className?: string }) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const { pathname } = useLocation()
@@ -157,8 +62,10 @@ export function MobileMenu({ current, cta, className }: { current?: Section; cta
         aria-controls="site-menu"
         onClick={() => setOpen((o) => !o)}
         className={cn(
-          'relative grid size-10 place-items-center rounded-xl text-white ring-1 transition-colors',
-          open ? 'bg-white/15 ring-white/20' : 'bg-white/[.06] ring-white/12 hover:bg-white/10',
+          'relative grid size-10 place-items-center rounded-xl ring-1 transition-colors',
+          light
+            ? cn('text-[#121316]', open ? 'bg-[#121316]/10 ring-[#121316]/15' : 'bg-white/70 ring-[#121316]/10 backdrop-blur hover:bg-white')
+            : cn('text-white', open ? 'bg-white/15 ring-white/20' : 'bg-white/[.06] ring-white/12 hover:bg-white/10'),
         )}
       >
         <Menu size={18} className={cn('absolute transition-all duration-200', open ? 'scale-50 rotate-90 opacity-0' : 'opacity-100')} />

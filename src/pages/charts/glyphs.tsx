@@ -19,9 +19,14 @@ import { basicCGlyphs } from './advanced/basic-c.glyphs'
 import { techBGlyphs } from './advanced/tech-b.glyphs'
 import { techCGlyphs } from './advanced/tech-c.glyphs'
 import { financeBGlyphs } from './advanced/finance-b.glyphs'
+import { basicDGlyphs } from './advanced/basic-d.glyphs'
+import { biFGlyphs } from './advanced/bi-f.glyphs'
+import { scienceFGlyphs } from './advanced/science-f.glyphs'
+import { financeCGlyphs } from './advanced/finance-c.glyphs'
+import { techDGlyphs } from './advanced/tech-d.glyphs'
 
 /* Glyphs drawn with the later sets, keyed by chart id (also their glyph name). */
-const LATER: Record<string, ReactNode> = { ...scienceBGlyphs, ...scienceCGlyphs, ...scienceDGlyphs, ...scienceEGlyphs, ...biBGlyphs, ...biCGlyphs, ...biDGlyphs, ...biEGlyphs, ...basicCGlyphs, ...techBGlyphs, ...techCGlyphs, ...financeBGlyphs }
+const LATER: Record<string, ReactNode> = { ...scienceBGlyphs, ...scienceCGlyphs, ...scienceDGlyphs, ...scienceEGlyphs, ...biBGlyphs, ...biCGlyphs, ...biDGlyphs, ...biEGlyphs, ...basicCGlyphs, ...techBGlyphs, ...techCGlyphs, ...financeBGlyphs, ...basicDGlyphs, ...biFGlyphs, ...scienceFGlyphs, ...financeCGlyphs, ...techDGlyphs }
 
 const A = 'var(--g, currentColor)'
 /* Opacity steps for ink. */

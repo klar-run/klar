@@ -60,7 +60,7 @@ function AtlasFallback() {
   }
   return (
     <div className="min-h-screen" style={{ background: dark ? '#0d0e10' : '#f1f1f2' }}>
-      <div className="h-16 bg-[#0d0e10]" />
+      <div className="h-[68px] bg-[#0d0e10]" />
       <div className="h-14 border-b" style={{ borderColor: dark ? 'rgba(255,255,255,.1)' : 'rgba(18,19,22,.09)' }} />
     </div>
   )
